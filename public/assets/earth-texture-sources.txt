@@ -1,0 +1,6 @@
+Earth textures used by Globe3D.jsx
+Source: three.js example texture collection
+https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg
+https://threejs.org/examples/textures/planets/earth_normal_2048.jpg
+https://threejs.org/examples/textures/planets/earth_clouds_1024.png
+Downloaded 2026-11-23. Local copies keep the website independent of external image requests.

@@ -1,44 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  Megaphone,
-  Settings,
-  Users,
-  ChartColumnIncreasing,
-  Lightbulb,
-  ChartPie,
-  Target,
-  Handshake,
-  FileText,
-  ArrowRight,
-  X,
-} from 'lucide-react';
+import { Megaphone, ArrowRight, X } from 'lucide-react';
 import ContactAndCta from '../components/ContactAndCta';
 
-const PINK = '#FF1493';
-const BLUE = '#1E9BF0';
-const YELLOW = '#FFD600';
-
-// Card colour themes from the client's "Openings" artwork
-const THEMES = {
-  pink: { bg: '#FFE3F0', accent: PINK, pillText: '#fff' },
-  blue: { bg: '#DDF0FF', accent: BLUE, pillText: '#fff' },
-  yellow: { bg: '#FFF6C7', accent: YELLOW, pillText: '#111' },
-};
-
 const CAREERS_EMAIL = 'info@poccoloccomedia.com';
-
-const ROLES = [
-  { title: 'Campaign Management Intern', text: 'Plan, execute & optimize CPL/CPA campaigns.', icon: Megaphone, theme: 'pink' },
-  { title: 'Advertiser Operations Intern', text: 'Support advertiser onboarding, campaign setup & coordination.', icon: Settings, theme: 'blue' },
-  { title: 'Publisher Management Intern', text: 'Onboard & manage publishers, drive growth and engagement.', icon: Users, theme: 'yellow' },
-  { title: 'Performance Marketing Intern', text: 'Analyze performance, prepare reports & insights.', icon: ChartColumnIncreasing, theme: 'blue' },
-  { title: 'Content & Creative Intern', text: 'Support ad creatives, content strategy & brand communication.', icon: Lightbulb, theme: 'yellow' },
-  { title: 'Data & Analytics Intern', text: 'Work with campaign data, dashboards & insights.', icon: ChartPie, theme: 'pink' },
-  { title: 'Strategy & Business Development', text: 'Market research, competitor analysis & growth strategy.', icon: Target, theme: 'yellow' },
-  { title: 'Client Success Intern', text: 'Support client communication, reporting & account management.', icon: Handshake, theme: 'pink' },
-  { title: 'HR & Operations Intern', text: 'Assist in HR, recruitment, operations & internal processes.', icon: FileText, theme: 'blue' },
-];
 
 const applyLink = (role) =>
   `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${role}`)}`;
@@ -114,51 +79,6 @@ function SketchFrame() {
   );
 }
 
-function RoleCard({ role, index }) {
-  const t = THEMES[role.theme];
-  const Icon = role.icon;
-  return (
-    <motion.a
-      href={applyLink(role.title)}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.4, delay: (index % 3) * 0.08 }}
-      whileHover={{ y: -4 }}
-      style={{ backgroundColor: t.bg }}
-      className="group relative flex flex-col rounded-xl px-3 pt-3 pb-3.5 sm:px-5 sm:pt-4 sm:pb-4 hover:shadow-lg transition-shadow"
-    >
-      <div className="flex items-start gap-2 sm:gap-3 mb-1.5 sm:mb-2">
-        {/* numbered dot like the design */}
-        <span
-          style={{ backgroundColor: t.accent, color: t.pillText }}
-          className="shrink-0 w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-sm sm:text-lg font-black leading-none"
-        >
-          {index + 1}
-        </span>
-        <h3 className="flex-1 text-[13px] sm:text-[15px] lg:text-base font-extrabold text-black leading-tight pt-1">{role.title}</h3>
-        {/* doodle icon: black outline with a colour fill, like the client's illustrations */}
-        <Icon
-          stroke="#111"
-          fill={t.accent}
-          fillOpacity={0.55}
-          className="shrink-0 w-7 h-7 sm:w-9 sm:h-9 stroke-[1.9] -mt-0.5"
-        />
-      </div>
-      <p className="text-xs sm:text-sm text-gray-800 leading-snug mb-3 sm:mb-4 flex-1">{role.text}</p>
-      <span
-        style={{ backgroundColor: t.accent, color: t.pillText }}
-        className="self-center inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide px-5 sm:px-7 py-1.5 rounded"
-      >
-        <span className="group-hover:hidden">1 Opening</span>
-        <span className="hidden group-hover:inline-flex items-center gap-1">
-          Apply <ArrowRight className="w-3.5 h-3.5 stroke-[3]" />
-        </span>
-      </span>
-    </motion.a>
-  );
-}
-
 export default function JobsPage() {
   useEffect(() => {
     document.title = 'Openings | Pocco Locco Media';
@@ -213,11 +133,31 @@ export default function JobsPage() {
               />
             </div>
 
-            {/* 3 x 3 openings grid (2 columns on phones) */}
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
-              {ROLES.map((role, i) => (
-                <RoleCard key={role.title} role={role} index={i} />
-              ))}
+            {/* The company currently recruits for this role only. */}
+            <div className="grid lg:grid-cols-[1.35fr_1fr] gap-5 lg:gap-8 items-stretch pb-3">
+              <article className="relative rounded-2xl border-2 border-black bg-[#FFE3F0] p-5 sm:p-8 shadow-[5px_5px_0_#111]">
+                <span className="inline-block rounded-full bg-[#FFD600] border border-black px-3 py-1 text-xs font-black uppercase tracking-wide">We're hiring · Internship</span>
+                <Megaphone className="absolute top-7 right-5 w-9 h-9 text-[#FF1493] hidden sm:block" />
+                <h2 className="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mt-5 mb-4">Campaign<br /><span className="text-[#FF1493]">Management Intern</span></h2>
+                <p className="text-sm sm:text-base leading-relaxed max-w-xl">Help turn a campaign brief into a live campaign. Work with the Pocco Locco team on campaign setup, day-to-day coordination and performance reporting across CPL and CPA campaigns.</p>
+                <a href={applyLink('Campaign Management Intern')} className="inline-flex items-center gap-4 mt-6 bg-[#FF1493] text-white rounded-full px-6 py-3 text-sm font-black uppercase hover:bg-black transition-colors">Apply for this internship <ArrowRight className="w-5 h-5" /></a>
+                <p className="text-xs sm:text-sm mt-3 font-medium">Email your CV to <a className="underline break-all" href={applyLink('Campaign Management Intern')}>{CAREERS_EMAIL}</a></p>
+              </article>
+              <div className="flex flex-col gap-4">
+                <div className="rounded-2xl bg-[#DDF0FF] border border-black p-5 sm:p-6 flex-1">
+                  <h3 className="font-display text-2xl uppercase mb-3">What you'll work on</h3>
+                  <ul className="space-y-3 text-sm sm:text-base leading-snug">
+                    <li>• Help plan, set up and coordinate CPL / CPA campaigns.</li>
+                    <li>• Keep campaign details and daily updates organised.</li>
+                    <li>• Review performance reports and flag useful insights.</li>
+                    <li>• Support communication with the campaign team.</li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl bg-[#FFF6C7] border border-black p-5 sm:p-6">
+                  <h3 className="font-display text-2xl uppercase mb-2">Bring your curiosity</h3>
+                  <p className="text-sm sm:text-base leading-relaxed">Interested in performance marketing? Tell us what you enjoy working on, share your CV and include any relevant coursework or projects.</p>
+                </div>
+              </div>
             </div>
 
             {/* Bottom: character (bottom-left corner), CTA (centre), brush note (right) */}
@@ -234,12 +174,12 @@ export default function JobsPage() {
               />
               <div className="col-span-12 sm:col-span-6 order-3 sm:order-2 flex justify-center pb-4 sm:pb-8">
                 <motion.a
-                  href={applyLink('Internship (general)')}
+                  href={applyLink('Campaign Management Intern')}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   className="group inline-flex items-center gap-2 sm:gap-4 bg-[#FF1493] text-white text-sm sm:text-lg lg:text-xl font-black uppercase tracking-wide px-7 sm:px-10 py-3 sm:py-4 rounded-full shadow-[0_10px_24px_rgba(255,20,147,0.35)] whitespace-nowrap"
                 >
-                  Explore all internships
+                  Apply for this role
                   <ArrowRight className="w-4 h-4 sm:w-6 sm:h-6 stroke-[2.6] transition-transform group-hover:translate-x-1" />
                 </motion.a>
               </div>

@@ -46,26 +46,26 @@ const TEAM = [
     focusStyle: 'solid',
   },
   {
-    name: 'Vartika',
+    name: 'Anupama',
     role: 'Director & COO',
     title: 'Campaigns, Publishers & Partnerships',
     accent: PINK,
-    photo: '/assets/team-vartika-hd.webp',
+    photo: '/assets/team-anupama.webp',
     about:
       'Leads CPA campaigns and publisher management. Drives campaign execution, publisher partnerships and overall operational excellence across CPL & CPA campaigns.',
     facts: [
-      { icon: MapPin, text: 'Bangalore, India' },
       { icon: GraduationCap, text: 'MBA | Marketing & Strategy' },
       { icon: BriefcaseBusiness, text: 'Expertise in Campaigns & Publisher Management' },
     ],
     badge: Megaphone,
     focus: ['CPA Strategy & Campaign Management', 'Publisher Growth & Engagement', 'Partnerships & Communication', 'Operational Efficiency'],
-    focusStyle: 'light',
+    focusStyle: 'yellow',
   },
 ];
 
 function MemberCard({ m, index }) {
   const solid = m.focusStyle === 'solid';
+  const yellow = m.focusStyle === 'yellow';
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
@@ -115,11 +115,11 @@ function MemberCard({ m, index }) {
 
         {/* Areas of focus */}
         <div
-          style={solid ? { backgroundColor: m.accent } : { backgroundColor: `${m.accent}1f` }}
+          style={solid ? { backgroundColor: m.accent } : { backgroundColor: yellow ? '#FFF06A' : `${m.accent}1f` }}
           className="relative mt-auto rounded-xl px-4 pt-6 pb-4"
         >
           <span
-            style={{ backgroundColor: solid ? '#0b5fa8' : m.accent }}
+            style={{ backgroundColor: yellow ? YELLOW : solid ? '#0b5fa8' : m.accent, color: yellow ? '#111' : '#fff' }}
             className="absolute -top-3 left-4 text-white text-[11px] sm:text-xs font-black uppercase tracking-wider px-3 py-1 rounded-md"
           >
             Areas of focus

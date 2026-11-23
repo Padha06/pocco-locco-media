@@ -1,18 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-// Interactive 3D globe (client's 360-degree Meshy model, optimised to ~630 KB).
-// - spins slowly on its own
-// - tilts toward the mouse anywhere on the page (desktop)
-// - can be flicked/dragged sideways with a finger or mouse; spin carries on with momentum
-// - only renders while on screen; respects "reduce motion"
-
-const MODEL_URL = '/assets/globe-360.glb';
-const AUTO_SPIN = 0.32; // radians per second
-const PITCH_DEG = 40; // forward lean so the pins face the viewer
+// Textured Earth with cloud cover and a thin atmospheric rim.
+const AUTO_SPIN = 0.08;
+const PITCH_DEG = 12;
 const MAX_TILT_X = 0.35; // look up/down toward cursor
 const MAX_TILT_Y = 0.55; // look left/right toward cursor
 const EASE = 0.06;
@@ -41,27 +32,19 @@ export default function Globe3D({ className = '', onReady }) {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = envTexture;
-
     // Lit like the client artwork: strong light from the top-left, so the globe rounds off
     // into deeper blue toward the bottom-right edge
     const key = new THREE.DirectionalLight(0xfff6e8, 2.6);
     key.position.set(-3, 3.5, 4);
     const fill = new THREE.DirectionalLight(0xbfd8ff, 0.35);
     fill.position.set(3, -1, 2);
-    scene.add(key, fill, new THREE.AmbientLight(0xffffff, 0.12));
+    scene.add(key, fill, new THREE.AmbientLight(0xffffff, 0.65));
 
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-    // Close enough that the globe fills its box (the pins just fit at the top)
-    // Close enough that the globe fills the paint's hole at rest (no paper gap round the edge)
-    camera.position.set(0, 0, 3.95);
+    // Frame the Earth and its atmospheric rim inside the paint splash.
+    camera.position.set(0, 0, 4.35);
 
-    // tilt (cursor) -> pitch (fixed forward lean) -> spin (auto + drag, around the globe's own pole) -> model
-    // The model's two map pins sit at ~65-72 deg N on either side; leaning the globe 40 deg toward
-    // the viewer puts them on the upper front face like the client artwork, and spinning around the
-    // leaned pole keeps them on the visible side the whole way round.
+    // Cursor tilt -> a modest axial lean -> the Earth's rotation.
     const tilt = new THREE.Group();
     const pitch = new THREE.Group();
     pitch.rotation.x = THREE.MathUtils.degToRad(PITCH_DEG);
@@ -73,32 +56,50 @@ export default function Globe3D({ className = '', onReady }) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let disposed = false;
 
-    const loader = new GLTFLoader();
-    loader.setMeshoptDecoder(MeshoptDecoder);
-    loader.load(MODEL_URL, (gltf) => {
-      if (disposed) return;
-      const model = gltf.scene;
-      // Centre the model and fit it to a 2-unit box
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      model.position.sub(center);
-      const scale = 2 / Math.max(size.x, size.y, size.z);
-      const wrap = new THREE.Group();
-      wrap.add(model);
-      wrap.scale.setScalar(scale);
-      model.traverse((o) => {
-        if (o.isMesh && o.material) {
-          // Meshy exports metalness 1.0, which reads dark and chrome-like; keep it matte and toy-like
-          o.material.metalness = 0.05;
-          o.material.roughness = 0.55; // soft glossy highlight like the artwork
-          o.material.envMapIntensity = 0.45; // just a touch of reflection; heavier env flattened the shading
-        }
-      });
-      spin.add(wrap);
+    const geometry = new THREE.SphereGeometry(1, 96, 64);
+    const earthMaterial = new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 12, specular: 0x25384c });
+    const earth = new THREE.Mesh(geometry, earthMaterial);
+    spin.add(earth);
+    spin.rotation.y = 2.6;
+    const textures = new THREE.TextureLoader();
+    textures.load('/assets/earth-daymap.jpg', (texture) => {
+      if (disposed) { texture.dispose(); return; }
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      earthMaterial.map = texture;
+      earthMaterial.needsUpdate = true;
       setReady(true);
       onReady?.();
     });
+    textures.load('/assets/earth-normal.jpg', (texture) => {
+      if (disposed) { texture.dispose(); return; }
+      earthMaterial.normalMap = texture;
+      earthMaterial.normalScale.set(0.35, 0.35);
+      earthMaterial.needsUpdate = true;
+    });
+    const clouds = new THREE.Mesh(
+      new THREE.SphereGeometry(1.008, 64, 48),
+      new THREE.MeshPhongMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    );
+    spin.add(clouds);
+    textures.load('/assets/earth-clouds.png', (texture) => {
+      if (disposed) { texture.dispose(); return; }
+      texture.colorSpace = THREE.SRGBColorSpace;
+      clouds.material.opacity = 0.6;
+      clouds.material.map = texture;
+      clouds.material.needsUpdate = true;
+    });
+    const atmosphere = new THREE.Mesh(
+      new THREE.SphereGeometry(1.025, 64, 48),
+      new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `varying vec3 vNormal; varying vec3 vView;
+          void main(){ vec4 p=modelViewMatrix*vec4(position,1.0); vNormal=normalize(normalMatrix*normal); vView=normalize(-p.xyz); gl_Position=projectionMatrix*p; }`,
+        fragmentShader: `varying vec3 vNormal; varying vec3 vView;
+          void main(){ float rim=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),4.0); gl_FragColor=vec4(0.2,0.55,1.0,rim*0.28); }`
+      })
+    );
+    spin.add(atmosphere);
 
     // Sizing
     const resize = () => {
@@ -214,8 +215,6 @@ export default function Globe3D({ className = '', onReady }) {
           });
         }
       });
-      envTexture.dispose();
-      pmrem.dispose();
       renderer.dispose();
       canvas.remove();
     };
@@ -225,7 +224,7 @@ export default function Globe3D({ className = '', onReady }) {
     <div
       ref={hostRef}
       role="img"
-      aria-label="Interactive 3D globe"
+      aria-label="Interactive realistic Earth globe"
       className={`transition-opacity duration-700 drop-shadow-[0_16px_22px_rgba(20,30,80,0.22)] ${ready ? 'opacity-100' : 'opacity-0'} ${className}`}
     />
   );
