@@ -176,7 +176,7 @@ export default function HowWeMakeItLoco() {
 
   return (
     <section id="how-it-works" className="relative w-full select-none">
-
+      
       {/* 1. BLACK BANNER FOR 5 STEPS WITH EXACT CLIENT BACKGROUND (NOT OVER-ZOOMED) */}
       <div
         className="relative w-full bg-[#0c0d11] text-white pt-7 pb-20 sm:pt-12 sm:pb-32 lg:pt-12 lg:pb-32 px-3 sm:px-6 lg:px-8 overflow-hidden"
@@ -188,7 +188,7 @@ export default function HowWeMakeItLoco() {
         }}
       >
         <div className="max-w-7xl mx-auto relative z-10">
-
+          
           {/* Section Header with Crowns Nestled Exactly Around Title */}
           <div className="flex items-center justify-center mb-4 sm:mb-8">
             <motion.div
@@ -228,7 +228,7 @@ export default function HowWeMakeItLoco() {
           </div>
 
           {/* 5-Step Process Flow Track */}
-          <div className="how-steps flex flex-col sm:flex-row items-start justify-between gap-5 sm:gap-0.5 md:gap-2 relative">
+          <div className="flex flex-row items-start justify-between gap-0.5 md:gap-2 relative">
             {steps.map((step, idx) => (
               <React.Fragment key={step.title}>
                 <motion.div
@@ -252,12 +252,12 @@ export default function HowWeMakeItLoco() {
                   </motion.div>
 
                   {/* Step Title with exact client color */}
-                  <h3 className={`text-sm sm:text-sm font-black tracking-normal sm:tracking-wider uppercase mb-0.5 sm:mb-1 leading-tight drop-shadow ${step.titleColor} transition-colors`}>
+                  <h3 className={`text-[7px] sm:text-sm font-black tracking-normal sm:tracking-wider uppercase mb-0.5 sm:mb-1 leading-tight drop-shadow ${step.titleColor} transition-colors`}>
                     {step.title}
                   </h3>
 
                   {/* Step Subtext */}
-                  <p className="text-sm sm:text-xs text-gray-300 leading-tight sm:leading-snug font-medium">
+                  <p className="text-[7px] sm:text-xs text-gray-300 leading-tight sm:leading-snug font-medium">
                     {step.desc}
                   </p>
                 </motion.div>
@@ -290,8 +290,8 @@ export default function HowWeMakeItLoco() {
 
       {/* 2. THE 2 CARDS (OVERLAPPING THE BANNER ON CLEAN WHITE BACKGROUND) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-24 lg:-mt-24 relative z-20 pb-2">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 items-stretch">
+          
           {/* Card 1: FOR ADVERTISERS */}
           <motion.div
             id="advertisers"
@@ -303,7 +303,7 @@ export default function HowWeMakeItLoco() {
             }}
             transition={{ type: 'spring', stiffness: 220, damping: 20 }}
             style={{ perspective: 1000 }}
-            className="bg-white text-black rounded-2xl sm:rounded-[28px] p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.08)] relative overflow-hidden border border-gray-100 flex flex-col justify-between"
+            className="bg-white text-black rounded-2xl sm:rounded-[28px] p-3 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.08)] relative overflow-hidden border border-gray-100 flex flex-col justify-between"
           >
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
               {/* Left Column: Mascot Pink Rock Hand */}
@@ -321,10 +321,10 @@ export default function HowWeMakeItLoco() {
               {/* Right Column: Advertisers Content */}
               <div className="sm:col-span-7 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-display text-2xl sm:text-3xl lg:text-[40px] leading-none uppercase text-[#FF1493] mb-2">
+                  <h3 className="font-display text-lg sm:text-3xl lg:text-[40px] leading-none uppercase text-[#FF1493] mb-2">
                     FOR ADVERTISERS
                   </h3>
-                  <p className="text-sm sm:text-sm text-gray-700 font-semibold mb-2 sm:mb-5 leading-snug">
+                  <p className="text-[9px] sm:text-sm text-gray-700 font-semibold mb-2 sm:mb-5 leading-snug">
                     High quality leads. Scalable campaigns. Transparent performance.
                   </p>
 
@@ -335,7 +335,7 @@ export default function HowWeMakeItLoco() {
                       'Dedicated Account Managers',
                       'Global Reach',
                     ].map((item) => (
-                      <li key={item} className="flex items-center gap-1.5 sm:gap-2.5 text-sm sm:text-sm font-bold text-gray-900">
+                      <li key={item} className="flex items-center gap-1.5 sm:gap-2.5 text-[9px] sm:text-sm font-bold text-gray-900">
                         <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#FF1493] flex items-center justify-center text-white shrink-0 shadow-sm">
                           <Check className="w-2 h-2 sm:w-3 sm:h-3 stroke-[3.5]" />
                         </span>
@@ -350,7 +350,7 @@ export default function HowWeMakeItLoco() {
                   onClick={(e) => triggerAction(e, 'pink')}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="group inline-flex items-center justify-between bg-black text-white text-sm sm:text-sm font-black tracking-wide sm:tracking-wider uppercase pl-3 sm:pl-6 pr-1.5 sm:pr-2.5 py-1.5 sm:py-3 rounded-full hover:bg-neutral-900 transition-all shadow-xl w-fit cursor-pointer"
+                  className="group inline-flex items-center justify-between bg-black text-white text-[9px] sm:text-sm font-black tracking-wide sm:tracking-wider uppercase pl-3 sm:pl-6 pr-1.5 sm:pr-2.5 py-1.5 sm:py-3 rounded-full hover:bg-neutral-900 transition-all shadow-xl w-fit cursor-pointer"
                 >
                   <span>EXPLORE MORE</span>
                   <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#FF1493] flex items-center justify-center text-white ml-2 sm:ml-4 transition-transform group-hover:translate-x-1 shadow-sm">
@@ -372,16 +372,16 @@ export default function HowWeMakeItLoco() {
             }}
             transition={{ type: 'spring', stiffness: 220, damping: 20 }}
             style={{ perspective: 1000 }}
-            className="bg-white text-black rounded-2xl sm:rounded-[28px] p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.08)] relative overflow-hidden border border-gray-100 flex flex-col justify-between"
+            className="bg-white text-black rounded-2xl sm:rounded-[28px] p-3 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.08)] relative overflow-hidden border border-gray-100 flex flex-col justify-between"
           >
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center">
               {/* Left Column: Publishers Content */}
               <div className="sm:col-span-7 flex flex-col justify-between order-2 sm:order-1">
                 <div>
-                  <h3 className="font-display text-2xl sm:text-3xl lg:text-[40px] leading-none uppercase text-[#0099FF] mb-2">
+                  <h3 className="font-display text-lg sm:text-3xl lg:text-[40px] leading-none uppercase text-[#0099FF] mb-2">
                     FOR PUBLISHERS
                   </h3>
-                  <p className="text-sm sm:text-sm text-gray-700 font-semibold mb-2 sm:mb-5 leading-snug">
+                  <p className="text-[9px] sm:text-sm text-gray-700 font-semibold mb-2 sm:mb-5 leading-snug">
                     Better campaigns. Higher payouts. Long term partnerships.
                   </p>
 
@@ -392,7 +392,7 @@ export default function HowWeMakeItLoco() {
                       'Weekly Payouts',
                       '24/7 Support',
                     ].map((item) => (
-                      <li key={item} className="flex items-center gap-1.5 sm:gap-2.5 text-sm sm:text-sm font-bold text-gray-900">
+                      <li key={item} className="flex items-center gap-1.5 sm:gap-2.5 text-[9px] sm:text-sm font-bold text-gray-900">
                         <span className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded-full bg-[#0099FF] flex items-center justify-center text-white shrink-0 shadow-sm">
                           <Check className="w-2 h-2 sm:w-3 sm:h-3 stroke-[3.5]" />
                         </span>
@@ -407,7 +407,7 @@ export default function HowWeMakeItLoco() {
                   onClick={(e) => triggerAction(e, 'blue')}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="group inline-flex items-center justify-between bg-black text-white text-sm sm:text-sm font-black tracking-wide sm:tracking-wider uppercase pl-3 sm:pl-6 pr-1.5 sm:pr-2.5 py-1.5 sm:py-3 rounded-full hover:bg-neutral-900 transition-all shadow-xl w-fit cursor-pointer"
+                  className="group inline-flex items-center justify-between bg-black text-white text-[9px] sm:text-sm font-black tracking-wide sm:tracking-wider uppercase pl-3 sm:pl-6 pr-1.5 sm:pr-2.5 py-1.5 sm:py-3 rounded-full hover:bg-neutral-900 transition-all shadow-xl w-fit cursor-pointer"
                 >
                   <span>START EARNING</span>
                   <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#0099FF] flex items-center justify-center text-white ml-2 sm:ml-4 transition-transform group-hover:translate-x-1 shadow-sm">

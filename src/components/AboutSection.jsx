@@ -56,17 +56,17 @@ export default function AboutSection() {
         ]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
+        
         {/* =========================================================================
             TOP BLOCK: Character with Yellow Backdrop + Copy + "MORE THAN MARKETING"
            ========================================================================= */}
-        <div className="about-intro grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-3 lg:gap-12 items-center mb-5 sm:mb-10">
-
+        <div className="grid grid-cols-12 gap-3 lg:gap-12 items-center mb-5 sm:mb-10">
+          
           {/* Left Column: 3D Guy with Laptop + Yellow Paint Splatter Backdrop + Doodles */}
-          <div className="sm:col-span-5 lg:col-span-6 relative flex justify-center items-center">
-
+          <div className="col-span-5 lg:col-span-6 relative flex justify-center items-center">
+            
             {/* Custom Golden-Yellow Paint Circle Backdrop with Splatters */}
-            <div className="absolute w-[220px] h-[220px] sm:w-[360px] sm:h-[360px] lg:w-[410px] lg:h-[410px] top-1/2 left-1/2 -translate-x-[52%] -translate-y-[52%] z-0 pointer-events-none select-none">
+            <div className="absolute w-[140px] h-[140px] sm:w-[360px] sm:h-[360px] lg:w-[410px] lg:h-[410px] top-1/2 left-1/2 -translate-x-[52%] -translate-y-[52%] z-0 pointer-events-none select-none">
               <img
                 src="/assets/about-yellow-backdrop.svg"
                 alt="Yellow Splatter Backdrop"
@@ -115,7 +115,7 @@ export default function AboutSection() {
             <motion.div
               style={{ y: laptopGuyY }}
               whileHover={{ scale: 1.02 }}
-              className="relative z-10 max-w-[220px] sm:max-w-[380px] lg:max-w-[420px] w-full cursor-pointer"
+              className="relative z-10 max-w-[150px] sm:max-w-[380px] lg:max-w-[420px] w-full cursor-pointer"
             >
               <img
                 src="/assets/about-laptop-hd.webp"
@@ -127,8 +127,8 @@ export default function AboutSection() {
           </div>
 
           {/* Right Column: Copy, CTA & Tilted "MORE THAN MARKETING" */}
-          <div className="sm:col-span-7 lg:col-span-6 relative">
-
+          <div className="col-span-7 lg:col-span-6 relative">
+            
             {/* Tilted "MORE THAN MARKETING" Doodle Graphic from user asset */}
             <motion.div
               animate={{ y: [-3, 3, -3], rotate: [-1, 2, -1] }}
@@ -148,7 +148,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="pt-0 pr-0 sm:pr-32 lg:pr-28"
+              className="pt-0 pr-10 sm:pr-32 lg:pr-28"
             >
               <h2 className="font-display text-2xl sm:text-5xl lg:text-[54px] text-black uppercase leading-[1.05] mb-2 sm:mb-4 lg:whitespace-nowrap">
                 ABOUT <br />
@@ -156,7 +156,7 @@ export default function AboutSection() {
               </h2>
 
               {/* Paragraph with matched generous gap below as per client mockup */}
-              <p className="text-sm sm:text-base lg:text-[17px] text-gray-700 font-medium leading-snug sm:leading-relaxed mb-3 sm:mb-6 max-w-xl">
+              <p className="text-[10px] sm:text-base lg:text-[17px] text-gray-700 font-medium leading-snug sm:leading-relaxed mb-3 sm:mb-6 max-w-xl">
                 Pocco Locco Media is a global performance marketing network. We
                 connect advertisers with high-quality publishers to drive real
                 business growth through data-driven strategies, innovative
@@ -180,7 +180,7 @@ export default function AboutSection() {
                 }}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="group inline-flex items-center justify-between bg-black text-white text-sm sm:text-sm font-black tracking-wide sm:tracking-wider uppercase pl-3 sm:pl-6 pr-1.5 sm:pr-2.5 py-1.5 sm:py-3 rounded-full hover:bg-neutral-900 transition-all shadow-xl w-fit cursor-pointer"
+                className="group inline-flex items-center justify-between bg-black text-white text-[9px] sm:text-sm font-black tracking-wide sm:tracking-wider uppercase pl-3 sm:pl-6 pr-1.5 sm:pr-2.5 py-1.5 sm:py-3 rounded-full hover:bg-neutral-900 transition-all shadow-xl w-fit cursor-pointer"
               >
                 <span>OUR STORY</span>
                 <span className="w-5 h-5 sm:w-7 sm:h-7 rounded-full bg-[#FF1493] flex items-center justify-center text-white ml-2 sm:ml-4 transition-transform group-hover:translate-x-1 shadow-sm">
@@ -197,10 +197,10 @@ export default function AboutSection() {
             BOTTOM BLOCK: "WHY WORK WITH POCCO LOCCO?" + 4 Value Propositions
            ========================================================================= */}
         <div className="relative">
-
+          
           {/* Section Header with Doodle Arrow on Left & Crown on Right */}
           <div className="relative flex items-center justify-center mb-6 sm:mb-8">
-
+            
             {/* Doodle Curved Arrow from bottom-left (under character) pointing to title */}
             <motion.div
               initial={{ opacity: 0, x: -10 }}
@@ -226,7 +226,7 @@ export default function AboutSection() {
             </motion.div>
 
             {/* Centered Heading */}
-            <h2 className="font-display text-3xl sm:text-5xl text-black uppercase text-center">
+            <h2 className="font-display text-xl sm:text-5xl text-black uppercase text-center">
               WHY WORK WITH <span className="text-[#FF1493]">POCCO LOCCO?</span>
             </h2>
 
@@ -246,7 +246,7 @@ export default function AboutSection() {
           </div>
 
           {/* 4 Feature Value Pillars (Direct Minimalist Layout matching client design without boxed cards) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-2 lg:gap-6">
+          <div className="grid grid-cols-4 gap-2 lg:gap-6">
             {features.map((item, idx) => (
               <motion.div
                 key={item.title}
@@ -267,12 +267,12 @@ export default function AboutSection() {
                 </div>
 
                 {/* Title with exact alternating color (#0099FF / #FF1493) */}
-                <h3 className={`text-sm sm:text-base font-black tracking-normal sm:tracking-wider uppercase mb-0.5 sm:mb-2 ${item.titleColor}`}>
+                <h3 className={`text-[8px] sm:text-base font-black tracking-normal sm:tracking-wider uppercase mb-0.5 sm:mb-2 ${item.titleColor}`}>
                   {item.title}
                 </h3>
 
                 {/* Description Text */}
-                <p className="text-sm sm:text-sm text-gray-700 font-medium leading-tight sm:leading-relaxed max-w-[210px]">
+                <p className="text-[8px] sm:text-sm text-gray-700 font-medium leading-tight sm:leading-relaxed max-w-[210px]">
                   {item.desc}
                 </p>
               </motion.div>

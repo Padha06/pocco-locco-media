@@ -14,7 +14,7 @@ function PartnerLogo({ name }) {
       return (
         <span className="relative inline-block text-[26px] font-bold tracking-tight leading-none lowercase font-['Outfit',sans-serif]">
           amazon
-          <svg viewBox="0 0 80 14" className="absolute left-1 -bottom-2.5 w-[92%] h-3" fill="none">
+          <svg viewBox="0 0 80 14" className="absolute left-1 -bottom-2.5 w-[78%] h-3" fill="none">
             <path d="M2 3 Q 38 14, 70 4" stroke="#FF9900" strokeWidth="3" strokeLinecap="round" />
             <path d="M64 2 L72 4 L68 10" stroke="#FF9900" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -147,18 +147,18 @@ export default function VerticalsAndPartners() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Verticals Section Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between mb-4 sm:mb-5 gap-3">
+        <div className="flex flex-row items-end justify-between mb-4 sm:mb-5 gap-3">
           <div>
             <h2 className="font-display text-2xl sm:text-5xl text-black uppercase leading-none">
               VERTICALS <span className="text-[#FF1493]">CAMPAIGNS</span>
             </h2>
-            <p className="text-sm sm:text-base text-gray-800 font-semibold mt-1 sm:mt-2">
+            <p className="text-[10px] sm:text-base text-gray-800 font-semibold mt-1 sm:mt-2">
               A selection of successful campaigns across various verticals.
             </p>
           </div>
           <a
             href="#contact"
-            className="group inline-flex items-center gap-1 sm:gap-1.5 text-sm sm:text-sm font-black text-black hover:text-[#FF1493] uppercase tracking-wide transition-colors whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-1 sm:gap-1.5 text-[9px] sm:text-sm font-black text-black hover:text-[#FF1493] uppercase tracking-wide transition-colors whitespace-nowrap shrink-0"
           >
             <span>VIEW ALL CASE STUDIES</span>
             <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 stroke-[2.5] transition-transform group-hover:translate-x-1" />
@@ -168,7 +168,7 @@ export default function VerticalsAndPartners() {
         {/* 4 Verticals Cards Grid */}
         {/* Each campaign is a sheet of paper pinned to the board: slight tilt, push-pin on top,
             and it straightens up when hovered */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7 sm:gap-6 mb-8 sm:mb-12 pt-3">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7 sm:gap-6 mb-8 sm:mb-12 pt-3">
           {verticals.map((v, idx) => (
             <motion.div
               key={v.category}
@@ -200,7 +200,7 @@ export default function VerticalsAndPartners() {
                   />
                 </div>
                 <span
-                  className={`absolute -bottom-2.5 sm:-bottom-3.5 left-2 sm:left-4 min-w-[64px] sm:min-w-[104px] text-center text-sm sm:text-xs font-black uppercase tracking-wide px-2 sm:px-4 py-1 sm:py-1.5 rounded-md shadow-md ${v.categoryColor}`}
+                  className={`absolute -bottom-2.5 sm:-bottom-3.5 left-2 sm:left-4 min-w-[64px] sm:min-w-[104px] text-center text-[8px] sm:text-xs font-black uppercase tracking-wide px-2 sm:px-4 py-1 sm:py-1.5 rounded-md shadow-md ${v.categoryColor}`}
                 >
                   {v.category}
                 </span>
@@ -208,19 +208,19 @@ export default function VerticalsAndPartners() {
 
               {/* Card Body */}
               <div className="px-2.5 sm:px-5 pt-5 sm:pt-7 pb-3 sm:pb-4 flex-1 flex flex-col">
-                <h3 className="text-sm sm:text-[15px] font-extrabold text-gray-900 leading-snug mb-1 sm:mb-2 group-hover:text-[#FF1493] transition-colors">
+                <h3 className="text-[11px] sm:text-[15px] font-extrabold text-gray-900 leading-snug mb-1 sm:mb-2 group-hover:text-[#FF1493] transition-colors">
                   {v.title}
                 </h3>
                 <span className={`text-2xl sm:text-[34px] font-black leading-none tracking-tight ${v.statColor}`}>
                   {v.stat}
                 </span>
-                <span className="text-sm sm:text-sm font-semibold text-gray-800 mt-1">
+                <span className="text-[10px] sm:text-sm font-semibold text-gray-800 mt-1">
                   {v.statLabel}
                 </span>
 
                 <a
                   href="#contact"
-                  className="mt-2 sm:mt-4 self-center inline-flex items-center gap-1 sm:gap-1.5 text-sm sm:text-sm font-black text-gray-900 uppercase group-hover:text-[#FF1493] transition-colors"
+                  className="mt-2 sm:mt-4 self-center inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-sm font-black text-gray-900 uppercase group-hover:text-[#FF1493] transition-colors"
                 >
                   <span>VIEW CASE</span>
                   <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 stroke-[2.5] transition-transform group-hover:translate-x-1" />
@@ -265,7 +265,7 @@ export default function VerticalsAndPartners() {
                     className="w-11 h-11 rounded-full object-cover border border-gray-200"
                   />
                   <div className="flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2">
                       <h4 className="text-sm font-black text-gray-900">{t.name}</h4>
                       <div className="flex items-center gap-0.5">
                         {[...Array(5)].map((_, i) => (

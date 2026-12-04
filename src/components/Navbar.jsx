@@ -16,8 +16,6 @@ export default function Navbar({ path = '/' }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => { setMobileMenuOpen(false); }, [path]);
-
   const triggerConfetti = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = (rect.left + rect.width / 2) / window.innerWidth;
@@ -49,7 +47,7 @@ export default function Navbar({ path = '/' }) {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-
+          
           {/* Brand Logo: Big on landing/hero (h-24), sleek & compact when scrolled (h-11) */}
           <motion.a
             href="/"
@@ -70,7 +68,7 @@ export default function Navbar({ path = '/' }) {
 
           {/* Desktop Nav Links: Smoothly adjusts size & gap on scroll */}
           <nav
-            className={`hidden xl:flex items-center whitespace-nowrap tracking-wider uppercase font-['Montserrat',sans-serif] font-black transition-all duration-300 ${
+            className={`hidden lg:flex items-center tracking-wider uppercase font-['Montserrat',sans-serif] font-black transition-all duration-300 ${
               scrolled
                 ? 'gap-6 text-xs'
                 : 'gap-7 xl:gap-9 text-xs sm:text-sm'
@@ -100,7 +98,7 @@ export default function Navbar({ path = '/' }) {
           {/* CTA Button: Sleek and compact when scrolled */}
           <div className="hidden sm:flex items-center">
             <motion.a
-              href="/#contact"
+              href="#contact"
               onClick={triggerConfetti}
               className={`group flex items-center bg-black text-white font-black tracking-wider uppercase rounded-full hover:bg-neutral-900 transition-all duration-300 shadow-md hover:shadow-pink-500/25 cursor-pointer ${
                 scrolled
@@ -122,11 +120,11 @@ export default function Navbar({ path = '/' }) {
           </div>
 
           {/* Mobile menu button */}
-          <div className="xl:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-w-11 min-h-11 p-2 rounded-lg text-gray-900 hover:bg-gray-100"
-              aria-label="Toggle menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-navigation"
+              className="p-2 rounded-lg text-gray-900 hover:bg-gray-100"
+              aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -140,7 +138,7 @@ export default function Navbar({ path = '/' }) {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
-          id="mobile-navigation" className="max-h-[calc(100dvh-88px)] overflow-y-auto xl:hidden bg-white/95 backdrop-blur-lg border-b border-gray-200 px-6 py-5 shadow-xl"
+          className="lg:hidden bg-white/95 backdrop-blur-lg border-b border-gray-200 px-6 py-5 shadow-xl"
         >
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
@@ -148,7 +146,7 @@ export default function Navbar({ path = '/' }) {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-sm font-black uppercase tracking-wider min-h-11 flex items-center py-2 ${
+                className={`text-sm font-black uppercase tracking-wider py-1 ${
                   link.active ? 'text-[#FF1B7A]' : 'text-black hover:text-[#FF1B7A]'
                 }`}
               >
@@ -156,7 +154,7 @@ export default function Navbar({ path = '/' }) {
               </a>
             ))}
             <a
-              href="/#contact"
+              href="#contact"
               onClick={(e) => {
                 setMobileMenuOpen(false);
                 triggerConfetti(e);
