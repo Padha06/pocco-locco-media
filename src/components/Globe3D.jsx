@@ -142,7 +142,6 @@ export default function Globe3D({ className = '', onReady }) {
       <div ref={hostRef} role="group" tabIndex={0}
         aria-label="Interactive 3D globe. Drag to rotate 360 degrees, or use the arrow keys."
         className={`absolute inset-0 rounded-full outline-none focus-visible:ring-4 focus-visible:ring-[#00C2FF] transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`} />
-      {ready && <span aria-hidden="true" className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-[#1e1134] bg-[#FFD600] px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#1e1134] pointer-events-none">Drag to explore · 360°</span>}
     </div>
   );
 }
