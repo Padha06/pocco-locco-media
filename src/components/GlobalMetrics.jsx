@@ -58,29 +58,29 @@ export default function GlobalMetrics() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Header Row with Rotating Globe Video & Global Opportunities Tag */}
-        <div className="grid grid-cols-12 gap-2 lg:gap-8 items-center mb-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12 items-center mb-6">
           
           {/* Left: Heading & Description */}
-          <div className="col-span-7 lg:col-span-6 relative z-20">
+          <div className="relative z-20">
             <h2 className="font-display text-[26px] sm:text-5xl lg:text-[64px] text-black uppercase leading-[1.05] mb-2 sm:mb-4">
               RESULTS THAT <br />
               CROSS <span className="text-[#FF1493]">BORDERS</span>
             </h2>
-            <p className="text-gray-700 text-[10px] sm:text-base font-semibold max-w-lg leading-snug sm:leading-relaxed">
+            <p className="text-gray-700 text-base font-semibold max-w-lg leading-relaxed">
               From Nutra to Finance, we run campaigns for brands in 15+ countries,
               matched with publishers who know their local audience inside out.
             </p>
           </div>
 
           {/* Right: Rotating Globe Video + Exact Positioned Global Opportunities Tag */}
-          <div className="col-span-5 lg:col-span-6 relative flex items-center justify-end">
+          <div className="relative flex items-center justify-center md:justify-end min-w-0">
             
             <motion.div
               style={{ scale: globeScale }}
               className="relative flex items-center"
             >
               {/* Interactive 3D globe sitting inside the client's paint-splash ring */}
-              <div ref={globeRef} className="relative w-[124px] sm:w-[300px] lg:w-[360px] aspect-square shrink-0">
+              <div ref={globeRef} className="relative w-[220px] sm:w-[280px] lg:w-[320px] aspect-square shrink-0">
                 <img
                   src="/assets/globe-paint-ring.webp"
                   alt=""
@@ -91,7 +91,7 @@ export default function GlobalMetrics() {
                     WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%)',
                     maskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%)',
                   }}
-                  className="absolute left-1/2 top-[57%] w-[152%] h-[88%] max-w-none object-fill -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none"
+                  className="absolute left-1/2 top-[53%] w-[120%] h-[78%] max-w-none object-fill -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none"
                 />
                 {loadGlobe && (
                   <Suspense fallback={null}>
@@ -113,7 +113,7 @@ export default function GlobalMetrics() {
                   y: { repeat: Infinity, duration: 4, ease: 'easeInOut' },
                   rotate: { repeat: Infinity, duration: 4, ease: 'easeInOut' },
                 }}
-                className="relative -ml-3 sm:-ml-6 lg:-ml-4 w-[64px] sm:w-[180px] lg:w-[210px] shrink-0 pointer-events-none select-none z-10"
+                className="relative -ml-4 w-[72px] sm:w-[100px] lg:w-[120px] shrink-0 pointer-events-none select-none z-10"
               >
                 <img
                   src="/assets/global-opportunities-tag.webp"

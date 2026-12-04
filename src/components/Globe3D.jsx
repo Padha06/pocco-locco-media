@@ -1,231 +1,148 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-// Textured Earth with cloud cover and a thin atmospheric rim.
-const AUTO_SPIN = 0.08;
-const PITCH_DEG = 12;
-const MAX_TILT_X = 0.35; // look up/down toward cursor
-const MAX_TILT_Y = 0.55; // look left/right toward cursor
-const EASE = 0.06;
+// Reprint the local Earth map in the site's graphic, high-contrast palette.
+function brandTexture(image) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024; canvas.height = 512;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const land = new Uint8Array(canvas.width * canvas.height);
+  for (let i = 0; i < land.length; i++) {
+    const [r, g, b] = pixels.data.subarray(i * 4, i * 4 + 3);
+    land[i] = b > r * 1.12 && b > g * 0.9 ? 0 : 1;
+  }
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      const i = y * canvas.width + x;
+      const edge = land[i] && [
+        y * canvas.width + (x + 1) % canvas.width,
+        y * canvas.width + (x + canvas.width - 1) % canvas.width,
+        Math.max(0, y - 1) * canvas.width + x,
+        Math.min(canvas.height - 1, y + 1) * canvas.width + x,
+      ].some(n => !land[n]);
+      const color = edge ? [30, 17, 52] : land[i] ? [255, 214, 0] : [124, 58, 237];
+      pixels.data.set([...color, 255], i * 4);
+    }
+  }
+  ctx.putImageData(pixels, 0, 0);
+  ctx.strokeStyle = 'rgba(0,194,255,0.38)'; ctx.lineWidth = 1.2;
+  for (let x = 0; x <= canvas.width; x += canvas.width / 12) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y <= canvas.height; y += canvas.height / 6) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
 
 export default function Globe3D({ className = '', onReady }) {
   const hostRef = useRef(null);
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
   const [ready, setReady] = useState(false);
-
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return undefined;
-
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-    } catch {
-      return undefined; // no WebGL: the paint ring behind still shows
-    }
+    } catch { setFailed(true); return undefined; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    // Neutral tone mapping keeps the texture's saturated blues/yellows (ACES bleached them)
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    renderer.toneMappingExposure = 1;
-    renderer.domElement.style.touchAction = 'pan-y'; // vertical swipes still scroll the page
-    renderer.domElement.style.cursor = 'grab';
-    host.appendChild(renderer.domElement);
-
+    const canvas = renderer.domElement;
+    canvas.style.cssText = 'display:block;width:100%;height:100%;cursor:grab';
+    host.appendChild(canvas);
     const scene = new THREE.Scene();
-    // Lit like the client artwork: strong light from the top-left, so the globe rounds off
-    // into deeper blue toward the bottom-right edge
-    const key = new THREE.DirectionalLight(0xfff6e8, 2.6);
-    key.position.set(-3, 3.5, 4);
-    const fill = new THREE.DirectionalLight(0xbfd8ff, 0.35);
-    fill.position.set(3, -1, 2);
-    scene.add(key, fill, new THREE.AmbientLight(0xffffff, 0.65));
-
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-    // Frame the Earth and its atmospheric rim inside the paint splash.
-    camera.position.set(0, 0, 4.35);
-
-    // Cursor tilt -> a modest axial lean -> the Earth's rotation.
-    const tilt = new THREE.Group();
-    const pitch = new THREE.Group();
-    pitch.rotation.x = THREE.MathUtils.degToRad(PITCH_DEG);
-    const spin = new THREE.Group();
-    pitch.add(spin);
-    tilt.add(pitch);
-    scene.add(tilt);
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    camera.position.set(0, 0.25, 4.3);
+    const controls = new OrbitControls(camera, canvas);
+    controls.enablePan = false; controls.enableZoom = false;
+    controls.enableDamping = true; controls.dampingFactor = 0.075;
+    controls.rotateSpeed = 0.8; controls.autoRotateSpeed = 0.65;
+    // No azimuth limits: drag through every longitude, repeatedly.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let interacting = false; let focused = false;
+    controls.addEventListener('start', () => { interacting = true; canvas.style.cursor = 'grabbing'; });
+    controls.addEventListener('end', () => { interacting = false; canvas.style.cursor = 'grab'; });
+    const key = new THREE.DirectionalLight(0xffffff, 3);
+    key.position.set(-3, 5, 4);
+    scene.add(key, new THREE.AmbientLight(0xffffff, 2));
+    const material = new THREE.MeshToonMaterial({ color: 0xffffff });
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 80, 64), material);
+    earth.rotation.y = 2.6; scene.add(earth);
+    scene.add(new THREE.Mesh(
+      new THREE.SphereGeometry(1.022, 80, 64),
+      new THREE.MeshBasicMaterial({ color: 0x1e1134, side: THREE.BackSide }),
+    ));
+    const orbit = new THREE.Mesh(
+      new THREE.TorusGeometry(1.23, 0.018, 8, 160),
+      new THREE.MeshBasicMaterial({ color: 0xff1493 }),
+    );
+    orbit.rotation.set(1.18, 0.25, -0.4); scene.add(orbit);
     let disposed = false;
-
-    const geometry = new THREE.SphereGeometry(1, 96, 64);
-    const earthMaterial = new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 12, specular: 0x25384c });
-    const earth = new THREE.Mesh(geometry, earthMaterial);
-    spin.add(earth);
-    spin.rotation.y = 2.6;
-    const textures = new THREE.TextureLoader();
-    textures.load('/assets/earth-daymap.jpg', (texture) => {
+    new THREE.TextureLoader().load('/assets/earth-daymap.jpg', texture => {
       if (disposed) { texture.dispose(); return; }
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      earthMaterial.map = texture;
-      earthMaterial.needsUpdate = true;
-      setReady(true);
-      onReady?.();
-    });
-    textures.load('/assets/earth-normal.jpg', (texture) => {
-      if (disposed) { texture.dispose(); return; }
-      earthMaterial.normalMap = texture;
-      earthMaterial.normalScale.set(0.35, 0.35);
-      earthMaterial.needsUpdate = true;
-    });
-    const clouds = new THREE.Mesh(
-      new THREE.SphereGeometry(1.008, 64, 48),
-      new THREE.MeshPhongMaterial({ transparent: true, opacity: 0, depthWrite: false })
-    );
-    spin.add(clouds);
-    textures.load('/assets/earth-clouds.png', (texture) => {
-      if (disposed) { texture.dispose(); return; }
-      texture.colorSpace = THREE.SRGBColorSpace;
-      clouds.material.opacity = 0.6;
-      clouds.material.map = texture;
-      clouds.material.needsUpdate = true;
-    });
-    const atmosphere = new THREE.Mesh(
-      new THREE.SphereGeometry(1.025, 64, 48),
-      new THREE.ShaderMaterial({
-        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-        vertexShader: `varying vec3 vNormal; varying vec3 vView;
-          void main(){ vec4 p=modelViewMatrix*vec4(position,1.0); vNormal=normalize(normalMatrix*normal); vView=normalize(-p.xyz); gl_Position=projectionMatrix*p; }`,
-        fragmentShader: `varying vec3 vNormal; varying vec3 vView;
-          void main(){ float rim=pow(1.0-max(dot(normalize(vNormal),normalize(vView)),0.0),4.0); gl_FragColor=vec4(0.2,0.55,1.0,rim*0.28); }`
-      })
-    );
-    spin.add(atmosphere);
-
-    // Sizing
+      try {
+        material.map = brandTexture(texture.image);
+        material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        material.needsUpdate = true; setReady(true); onReadyRef.current?.();
+      } catch { setFailed(true); }
+      texture.dispose();
+    }, undefined, () => { if (!disposed) setFailed(true); });
     const resize = () => {
       const { width, height } = host.getBoundingClientRect();
       if (!width || !height) return;
       renderer.setSize(width, height, false);
-      renderer.domElement.style.width = '100%';
-      renderer.domElement.style.height = '100%';
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
+      camera.aspect = width / height; camera.updateProjectionMatrix();
     };
-    const ro = new ResizeObserver(resize);
-    ro.observe(host);
-    resize();
-
-    // Cursor tilt: track the pointer anywhere on the page relative to the globe's centre
-    const target = { x: 0, y: 0 };
-    const onPointerMove = (e) => {
-      if (e.pointerType === 'touch') return;
-      const r = host.getBoundingClientRect();
-      const nx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
-      const ny = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
-      target.y = THREE.MathUtils.clamp(nx, -1, 1) * MAX_TILT_Y;
-      target.x = THREE.MathUtils.clamp(ny, -1, 1) * MAX_TILT_X;
+    const ro = new ResizeObserver(resize); ro.observe(host); resize();
+    const onKey = event => {
+      const offsets = { ArrowLeft: [-0.18, 0], ArrowRight: [0.18, 0], ArrowUp: [0, 0.18], ArrowDown: [0, -0.18] };
+      if (!offsets[event.key]) return;
+      event.preventDefault();
+      const spherical = new THREE.Spherical().setFromVector3(camera.position);
+      spherical.theta += offsets[event.key][0];
+      spherical.phi = THREE.MathUtils.clamp(spherical.phi + offsets[event.key][1], 0.05, Math.PI - 0.05);
+      camera.position.setFromSpherical(spherical); controls.update();
     };
-    const onPointerLeaveWindow = () => {
-      target.x = 0;
-      target.y = 0;
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    document.addEventListener('pointerleave', onPointerLeaveWindow);
-
-    // Drag / flick to spin
-    let dragging = false;
-    let lastX = 0;
-    let velocity = 0;
-    const canvas = renderer.domElement;
-    const onDown = (e) => {
-      dragging = true;
-      lastX = e.clientX;
-      velocity = 0;
-      canvas.style.cursor = 'grabbing';
-      canvas.setPointerCapture?.(e.pointerId);
-    };
-    const onMove = (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      // dragging across the full globe width turns it about a third of the way round
-      const delta = (dx / Math.max(1, canvas.clientWidth)) * Math.PI * 0.7;
-      spin.rotation.y += delta;
-      velocity = delta * 60; // rad/s
-    };
-    const onUp = () => {
-      dragging = false;
-      canvas.style.cursor = 'grab';
-    };
-    canvas.addEventListener('pointerdown', onDown);
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerup', onUp);
-    canvas.addEventListener('pointercancel', onUp);
-
-    // Hover: small "pop"
-    let hoverScale = 1;
-    let hoverTarget = 1;
-    const onEnter = () => (hoverTarget = 1.03);
-    const onLeave = () => (hoverTarget = 1);
-    canvas.addEventListener('pointerenter', onEnter);
-    canvas.addEventListener('pointerleave', onLeave);
-
-    // Only animate while visible
+    const onFocus = () => { focused = true; };
+    const onBlur = () => { focused = false; };
+    host.addEventListener('keydown', onKey); host.addEventListener('focus', onFocus); host.addEventListener('blur', onBlur);
     let visible = true;
-    const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    });
-    io.observe(host);
-
-    const clock = new THREE.Clock();
-    let raf = 0;
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }); io.observe(host);
+    const clock = new THREE.Clock(); let raf;
     const loop = () => {
       raf = requestAnimationFrame(loop);
       const dt = Math.min(clock.getDelta(), 0.05);
-      if (!visible) return;
-
-      if (!dragging) {
-        // momentum from a flick fades back into the gentle auto-spin
-        velocity *= Math.pow(0.04, dt);
-        spin.rotation.y += ((reduceMotion ? 0 : AUTO_SPIN) + velocity) * dt;
-      }
-      tilt.rotation.x += (target.x - tilt.rotation.x) * EASE;
-      tilt.rotation.y += (target.y - tilt.rotation.y) * EASE;
-      hoverScale += (hoverTarget - hoverScale) * 0.12;
-      tilt.scale.setScalar(hoverScale);
-
-      renderer.render(scene, camera);
+      if (!visible || document.hidden) return;
+      controls.autoRotate = !reducedMotion.matches && !interacting && !focused;
+      controls.update(dt); renderer.render(scene, camera);
     };
     loop();
-
     return () => {
-      disposed = true;
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      io.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerleave', onPointerLeaveWindow);
-      scene.traverse((o) => {
-        if (o.isMesh) {
-          o.geometry?.dispose();
-          const mats = Array.isArray(o.material) ? o.material : [o.material];
-          mats.forEach((m) => {
-            Object.values(m).forEach((v) => v?.isTexture && v.dispose());
-            m.dispose();
-          });
-        }
+      disposed = true; cancelAnimationFrame(raf);
+      ro.disconnect(); io.disconnect(); controls.dispose();
+      host.removeEventListener('keydown', onKey); host.removeEventListener('focus', onFocus); host.removeEventListener('blur', onBlur);
+      scene.traverse(object => {
+        if (!object.isMesh) return;
+        object.geometry.dispose(); object.material.map?.dispose(); object.material.dispose();
       });
-      renderer.dispose();
-      canvas.remove();
+      renderer.dispose(); canvas.remove();
     };
-  }, [onReady]);
-
+  }, []);
   return (
-    <div
-      ref={hostRef}
-      role="img"
-      aria-label="Interactive realistic Earth globe"
-      className={`transition-opacity duration-700 drop-shadow-[0_16px_22px_rgba(20,30,80,0.22)] ${ready ? 'opacity-100' : 'opacity-0'} ${className}`}
-    />
+    <div className={className}>
+      {failed && <img src="/assets/mascot-globe.png" alt="Illustrated globe" className="absolute inset-0 w-full h-full object-contain" />}
+      <div ref={hostRef} role="group" tabIndex={0}
+        aria-label="Interactive 3D globe. Drag to rotate 360 degrees, or use the arrow keys."
+        className={`absolute inset-0 rounded-full outline-none focus-visible:ring-4 focus-visible:ring-[#00C2FF] transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`} />
+      {ready && <span aria-hidden="true" className="absolute bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-[#1e1134] bg-[#FFD600] px-3 py-1 text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#1e1134] pointer-events-none">Drag to explore · 360°</span>}
+    </div>
   );
 }
