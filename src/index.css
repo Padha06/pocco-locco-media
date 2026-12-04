@@ -7,7 +7,7 @@
     color: #111827;
     background-color: #ffffff;
   }
-
+  
   body {
     margin: 0;
     padding: 0;
@@ -166,83 +166,4 @@
     width: auto;
     justify-content: center;
   }
-}
-
-
-/* Phone layouts keep the artwork expressive without shrinking the content. */
-html { scroll-padding-top: 88px; }
-@media (max-width: 639px) {
-  main p, main li, main blockquote { font-size: 1rem; line-height: 1.6; }
-  main h2 { font-size: clamp(1.875rem, 8.5vw, 2.5rem); line-height: 1.12; }
-  main h3 { line-height: 1.25; }
-  main section { scroll-margin-top: 88px; }
-  main a:not([href^="mailto:"]) { overflow-wrap: anywhere; }
-  main a.rounded-full, main button { min-height: 44px; }
-  main input, main textarea { font-size: 16px; min-height: 48px; }
-  main input { min-width: 0; }
-  #home { padding-top: 112px; padding-bottom: 32px; }
-  #home .hero-copy { width: 100%; }
-  #home .hero-copy > div:first-child { max-width: 320px; margin: 0 auto 20px; }
-  #home .hero-copy > p { max-width: none; margin-bottom: 20px; }
-  #home .hero-actions { gap: 12px; width: 100%; }
-  #home .hero-actions a { flex: 1 1 240px; justify-content: center; font-size: 14px; padding: 12px 16px; }
-  #home .hero-art { position: relative; inset: auto; width: min(90%, 340px); margin: 20px auto 0; }
-  .how-steps > div { width: 100%; max-width: none; flex-direction: row; text-align: left; gap: 16px; flex-wrap: wrap; }
-  .how-steps > div > div:first-child { width: 64px; height: 64px; margin: 0; flex-shrink: 0; }
-  .how-steps > div h3 { width: calc(100% - 80px); font-size: 16px; margin: 0; }
-  .how-steps > div p { width: 100%; margin: 0 0 4px; }
-  .how-steps > div:not([class*="flex-1"]) { display: none; }
-  #global-reach { padding-top: 32px; padding-bottom: 32px; }
-  #global-reach .global-intro { margin-bottom: 12px; }
-  #global-reach .global-intro h2 { margin-bottom: 12px; }
-  #global-reach .global-intro p { font-size: 15px; line-height: 1.55; }
-  #global-reach .global-art { margin-top: 0; }
-  #global-reach .global-stats > div { background: rgba(255,255,255,.6); border: 1px solid rgba(17,24,39,.08); border-radius: 12px; min-width: 0; }
-  #global-reach .global-stats > div:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: center; gap: 12px; }
-  #global-reach .global-stats span:last-child { font-size: 12px; line-height: 1.4; }
-  #global-reach > div[aria-hidden], #about > div[aria-hidden], .page-hero > div[aria-hidden] { display: none; }
-  #about .about-intro > div:first-child { order: 2; }
-  #about .about-intro > div:last-child { order: 1; }
-  #about .about-intro > div:last-child > div:first-child { display: none; }
-  #about h2 { padding-left: 0; padding-right: 0; }
-  #about .grid-cols-2 h3 { font-size: 14px; }
-  #about .grid-cols-2 p { font-size: 14px; }
-  #cases > div > div:first-child { align-items: flex-start; }
-  #cases h3 { font-size: 18px; }
-  #testimonials p { font-size: 14px; }
-  #testimonials h4 + div { flex-wrap: wrap; }
-  .page-hero > .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .page-hero > .grid > div { grid-column: auto; order: initial; min-width: 0; }
-  .page-hero h1 { font-size: clamp(36px, 11vw, 48px); }
-  .page-hero img { max-width: 240px; }
-  .page-hero > .grid > div:last-child { min-height: 280px; margin-top: 16px; }
-  .page-hero > .grid > div:last-child > svg:first-child { width: 280px; height: 280px; }
-  .page-hero .rounded-full { white-space: normal; }
-  .stat-strip { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 24px; padding: 24px; }
-  .stat-strip > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .stat-strip span:last-child { font-size: 12px; }
-  .inner-steps > div > svg { display: none; }
-  .inner-steps h3 { font-size: 15px; }
-  .inner-steps p { font-size: 14px; }
-  #contact { padding-top: 32px; padding-bottom: 24px; }
-  .contact-layout { gap: 28px; }
-  .contact-layout > div { grid-column: auto; grid-row: auto; min-width: 0; }
-  .contact-layout > div:last-child { display: none; }
-  .contact-layout h3 { font-size: 28px; margin-bottom: 16px; }
-  .contact-layout h4 { font-size: 22px; margin-top: 24px; margin-bottom: 12px; }
-  .contact-layout p { white-space: normal; }
-  .contact-layout a[href^="mailto:"] { overflow-wrap: anywhere; }
-  .contact-layout form > .grid { gap: 12px; }
-  .contact-layout form button { padding-left: 20px; padding-right: 8px; font-size: 14px; }
-  .growth-cta > .grid { grid-template-columns: 1fr; gap: 8px; }
-  .growth-cta > .grid > div { grid-column: auto; min-width: 0; }
-  .growth-cta > .grid > div:first-child { padding-bottom: 0; }
-  .growth-cta > .grid > div:nth-child(2) { max-width: 220px; justify-self: center; }
-  .growth-cta > .grid > div:last-child { display: none; }
-  .footer-grid { gap: 24px 16px; }
-  footer p, footer li, footer h4 { font-size: 14px; line-height: 1.6; }
-  footer li a { display: inline-flex; align-items: center; min-height: 40px; }
-  footer > div > div:last-child { font-size: 12px; text-align: center; }
-  footer > div > div:last-child > div { flex-wrap: wrap; justify-content: center; }
-  #openings h2 { font-size: clamp(28px, 9vw, 36px); overflow-wrap: anywhere; }
 }
