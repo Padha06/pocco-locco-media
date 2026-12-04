@@ -40,10 +40,10 @@ export default function AboutPage() {
             { shape: 'Squiggle', className: 'bottom-10 left-[1%] w-20', props: { color: '#FF1493' } },
           ]}
         />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-10 items-start">
-          <div className="sm:col-span-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-12 gap-3 sm:gap-10 items-start">
+          <div className="col-span-7">
             <SectionHeading plain="Our" highlight="story" />
-            <div className="space-y-2 sm:space-y-4 text-sm sm:text-base lg:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed">
+            <div className="space-y-2 sm:space-y-4 text-[10px] sm:text-base lg:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed">
               <p>
                 Performance marketing should be simple: a brand pays for real results, and the partners who
                 deliver them get paid fairly and on time. Too often it is anything but. Traffic sources are
@@ -55,7 +55,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="sm:col-span-5 space-y-6 sm:space-y-6">
+          <div className="col-span-5 space-y-3 sm:space-y-6">
             {[
               { icon: Target, color: '#FF1493', title: 'Our mission', text: 'Connect the right brands with the right audience through the right partners, and prove it with data.' },
               { icon: Rocket, color: '#0099FF', title: 'Our vision', text: 'Be the performance network brands and publishers trust first, in every market we enter.' },
@@ -75,7 +75,7 @@ export default function AboutPage() {
                   </span>
                   <h3 className="font-display text-base sm:text-3xl uppercase leading-none">{m.title}</h3>
                 </div>
-                <p className="text-sm sm:text-base text-gray-700 font-medium leading-snug">{m.text}</p>
+                <p className="text-[9px] sm:text-base text-gray-700 font-medium leading-snug">{m.text}</p>
               </motion.div>
             ))}
           </div>
@@ -96,7 +96,7 @@ export default function AboutPage() {
       <section className="relative py-6 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading plain="What we" highlight="stand for" center />
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-4 gap-2 sm:gap-6">
             {values.map((v, i) => (
               <motion.div
                 key={v.title}
@@ -108,10 +108,10 @@ export default function AboutPage() {
                 className="bg-white rounded-xl border border-gray-200 p-2 sm:p-6 text-center shadow-[0_4px_18px_rgba(0,0,0,0.05)]"
               >
                 <img src={v.img} alt="" className="h-8 sm:h-16 mx-auto object-contain mb-1.5 sm:mb-4" />
-                <h3 style={{ color: v.color }} className="text-sm sm:text-lg font-black uppercase tracking-normal sm:tracking-wider mb-1 sm:mb-2">
+                <h3 style={{ color: v.color }} className="text-[9px] sm:text-lg font-black uppercase tracking-normal sm:tracking-wider mb-1 sm:mb-2">
                   {v.title}
                 </h3>
-                <p className="text-sm sm:text-sm text-gray-700 font-medium leading-tight sm:leading-relaxed">{v.text}</p>
+                <p className="text-[8px] sm:text-sm text-gray-700 font-medium leading-tight sm:leading-relaxed">{v.text}</p>
               </motion.div>
             ))}
           </div>
@@ -121,17 +121,17 @@ export default function AboutPage() {
       {/* WHERE TO FIND US */}
       <section className="relative pb-8 sm:pb-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative bg-black text-white rounded-2xl px-4 sm:px-10 py-5 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-6 items-center overflow-hidden">
+          <div className="relative bg-black text-white rounded-2xl px-4 sm:px-10 py-5 sm:py-10 grid grid-cols-12 gap-3 items-center overflow-hidden">
             <Tape color="#FF8DC7" className="absolute -top-1 left-10 w-14 sm:w-20 -rotate-3" />
-            <div className="sm:col-span-8">
+            <div className="col-span-8">
               <h2 className="font-display text-2xl sm:text-5xl uppercase leading-none mb-2 sm:mb-3">
                 Based in <span className="text-[#FFD600]">Amsterdam</span>
               </h2>
-              <p className="text-sm sm:text-base text-gray-300 font-medium leading-snug">
+              <p className="text-[10px] sm:text-base text-gray-300 font-medium leading-snug">
                 Working with brands and publishers in more than 15 countries, from our home on the Leidsestraat.
               </p>
             </div>
-            <div className="sm:col-span-4 flex items-start gap-2 sm:gap-3 text-sm sm:text-base font-semibold">
+            <div className="col-span-4 flex items-start gap-2 sm:gap-3 text-[9px] sm:text-base font-semibold">
               <MapPin className="w-4 h-4 sm:w-6 sm:h-6 text-[#FF1493] shrink-0" />
               <span>
                 Leidsestraat 104
