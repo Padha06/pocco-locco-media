@@ -106,10 +106,10 @@ export default function Hero() {
       </svg>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full h-full relative z-20 lg:z-10">
-        <div className="lg:h-full flex items-center lg:pt-24">
+        <div className="hero-content lg:h-full flex items-center lg:pt-24">
 
           {/* LEFT COLUMN: Title artwork, copy, CTAs */}
-          <div className="w-[52%] sm:w-[50%] lg:w-[46%] relative z-20">
+          <div className="hero-copy w-full sm:w-[50%] lg:w-[46%] relative z-20">
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -124,7 +124,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-[11px] sm:text-base lg:text-[17px] text-gray-900 font-medium max-w-[470px] mb-4 sm:mb-7 leading-snug sm:leading-relaxed"
+              className="text-sm sm:text-base lg:text-[17px] text-gray-900 font-medium max-w-[470px] mb-4 sm:mb-7 leading-snug sm:leading-relaxed"
             >
               Pocco Locco Media is a performance marketing network connecting the
               right brands with the right audience through the right partners.
@@ -134,14 +134,14 @@ export default function Hero() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="relative z-30 flex flex-nowrap lg:flex-wrap items-center gap-2 sm:gap-4 w-[190%] sm:w-[200%] lg:w-auto"
+              className="relative z-30 hero-actions flex flex-wrap sm:flex-nowrap lg:flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-[200%] lg:w-auto"
             >
               <motion.a
                 href="/advertisers"
                 onClick={fireCtaConfetti}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="group inline-flex items-center gap-2 sm:gap-4 bg-[#FF1493] text-white text-[10px] sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-6 pr-3 sm:pr-5 py-2.5 sm:py-3.5 rounded-full whitespace-nowrap hover:bg-pink-600 transition-all shadow-md shadow-pink-500/25"
+                className="group inline-flex items-center gap-2 sm:gap-4 bg-[#FF1493] text-white text-sm sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-6 pr-3 sm:pr-5 py-2.5 sm:py-3.5 rounded-full whitespace-nowrap hover:bg-pink-600 transition-all shadow-md shadow-pink-500/25"
               >
                 <span>I'M AN ADVERTISER</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 stroke-[2.5] transition-transform group-hover:translate-x-1" />
@@ -151,7 +151,7 @@ export default function Hero() {
                 href="/publishers"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
-                className="group inline-flex items-center gap-2 sm:gap-4 bg-white text-black border-2 border-black text-[10px] sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-6 pr-3 sm:pr-5 py-2 sm:py-3 rounded-full whitespace-nowrap hover:bg-gray-50 transition-all"
+                className="group inline-flex items-center gap-2 sm:gap-4 bg-white text-black border-2 border-black text-sm sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-6 pr-3 sm:pr-5 py-2 sm:py-3 rounded-full whitespace-nowrap hover:bg-gray-50 transition-all"
               >
                 <span>I'M A PUBLISHER</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 stroke-[2.5] transition-transform group-hover:translate-x-1" />
@@ -165,7 +165,7 @@ export default function Hero() {
           On desktop it is pinned to the section's bottom-right like the client mockup. */}
       <div
         key={animationKey}
-        className="absolute right-0 top-[92px] w-[56%] sm:right-0 sm:top-28 sm:w-[52%] lg:top-auto lg:bottom-0 lg:w-[55%] max-w-[820px] aspect-[1120/928] z-10"
+        className="hero-art absolute right-0 top-[92px] w-[56%] sm:right-0 sm:top-28 sm:w-[52%] lg:top-auto lg:bottom-0 lg:w-[55%] max-w-[820px] aspect-[1120/928] z-10"
       >
 
         {/* Paint balloon that pops when the cart lands */}

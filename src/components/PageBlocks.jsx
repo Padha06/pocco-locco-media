@@ -10,7 +10,7 @@ const TAPES = ['#FFD600', '#FF8DC7', '#7CD3FF'];
 
 function PillLink({ href, children, variant = 'dark', accent = '#FF1493' }) {
   const base =
-    'group inline-flex items-center gap-2 sm:gap-4 text-[10px] sm:text-sm font-black tracking-wide uppercase rounded-full whitespace-nowrap transition-all';
+    'group inline-flex items-center gap-2 sm:gap-4 text-sm sm:text-sm font-black tracking-wide uppercase rounded-full whitespace-nowrap transition-all';
   if (variant === 'outline') {
     return (
       <motion.a
@@ -49,7 +49,7 @@ export function SectionHeading({ plain, highlight, accent = '#FF1493', sub, cent
         {plain} <span style={{ color: accent }}>{highlight}</span>
       </h2>
       {sub && (
-        <p className={`text-[10px] sm:text-base text-gray-700 font-semibold mt-1.5 sm:mt-3 max-w-2xl ${center ? 'mx-auto' : ''}`}>
+        <p className={`text-sm sm:text-base text-gray-700 font-semibold mt-1.5 sm:mt-3 max-w-2xl ${center ? 'mx-auto' : ''}`}>
           {sub}
         </p>
       )}
@@ -61,7 +61,7 @@ export function SectionHeading({ plain, highlight, accent = '#FF1493', sub, cent
 // mascotLeft puts the artwork in the left column (used on the Advertisers page)
 export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, mascotAlt, primary, secondary, splat = accent, mascotLeft = false }) {
   return (
-    <section className="relative pt-24 sm:pt-32 lg:pt-36 pb-6 sm:pb-12 overflow-hidden">
+    <section className="page-hero relative pt-24 sm:pt-32 lg:pt-36 pb-6 sm:pb-12 overflow-hidden">
       <CraftScatter
         items={[
           { shape: 'Squiggle', className: 'top-28 left-[1.5%] w-20', props: { color: accent } },
@@ -77,7 +77,7 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             style={{ backgroundColor: accent }}
-            className="inline-block text-white text-[9px] sm:text-xs font-black tracking-widest uppercase px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full -rotate-2 mb-2 sm:mb-4"
+            className="inline-block text-white text-sm sm:text-xs font-black tracking-widest uppercase px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full -rotate-2 mb-2 sm:mb-4"
           >
             {eyebrow}
           </motion.span>
@@ -95,7 +95,7 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="text-[11px] sm:text-base lg:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed max-w-xl mb-4 sm:mb-7"
+            className="text-sm sm:text-base lg:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed max-w-xl mb-4 sm:mb-7"
           >
             {text}
           </motion.p>
@@ -135,7 +135,7 @@ export function StatStrip({ stats }) {
     <section className="relative py-4 sm:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-          className="grid gap-2 sm:gap-6 bg-white rounded-2xl border border-gray-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] px-3 sm:px-8 py-3 sm:py-6 relative"
+          className="stat-strip grid gap-4 sm:gap-6 bg-white rounded-2xl border border-gray-200 shadow-[0_6px_24px_rgba(0,0,0,0.06)] px-3 sm:px-8 py-3 sm:py-6 relative"
           style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}
         >
           <Tape color="#FFD600" className="absolute -top-3 left-8 w-14 sm:w-20 -rotate-3" />
@@ -149,10 +149,10 @@ export function StatStrip({ stats }) {
               transition={{ duration: 0.4, delay: i * 0.08 }}
               className="flex flex-col"
             >
-              <span style={{ color: s.color }} className="text-[15px] sm:text-4xl lg:text-5xl font-black tracking-tight leading-none">
+              <span style={{ color: s.color }} className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-none">
                 {s.value}
               </span>
-              <span className="text-[7px] sm:text-sm font-black text-gray-800 uppercase tracking-normal sm:tracking-wider mt-1 sm:mt-2 leading-tight">
+              <span className="text-sm sm:text-sm font-black text-gray-800 uppercase tracking-normal sm:tracking-wider mt-1 sm:mt-2 leading-tight">
                 {s.label}
               </span>
             </motion.div>
@@ -176,7 +176,7 @@ export function FeatureGrid({ id, heading, items }) {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading {...heading} />
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {items.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -198,8 +198,8 @@ export function FeatureGrid({ id, heading, items }) {
                 >
                   <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
                 </span>
-                <h3 className="text-[11px] sm:text-lg font-black text-gray-900 uppercase leading-tight mb-1 sm:mb-2">{f.title}</h3>
-                <p className="text-[9px] sm:text-sm text-gray-700 font-medium leading-snug sm:leading-relaxed">{f.text}</p>
+                <h3 className="text-sm sm:text-lg font-black text-gray-900 uppercase leading-tight mb-1 sm:mb-2">{f.title}</h3>
+                <p className="text-sm sm:text-sm text-gray-700 font-medium leading-snug sm:leading-relaxed">{f.text}</p>
               </motion.div>
             );
           })}
@@ -222,9 +222,9 @@ export function StepsRow({ id, heading, steps, accent = '#FF1493' }) {
           <h2 className="font-display text-2xl sm:text-5xl uppercase leading-none">
             {heading.plain} <span style={{ color: '#FFD600' }}>{heading.highlight}</span>
           </h2>
-          {heading.sub && <p className="text-[10px] sm:text-base text-gray-300 font-medium mt-1.5 sm:mt-3">{heading.sub}</p>}
+          {heading.sub && <p className="text-sm sm:text-base text-gray-300 font-medium mt-1.5 sm:mt-3">{heading.sub}</p>}
         </div>
-        <div className="grid grid-cols-4 gap-2 sm:gap-6">
+        <div className="inner-steps grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-2 sm:gap-6">
           {steps.map((s, i) => (
             <motion.div
               key={s.title}
@@ -240,8 +240,8 @@ export function StepsRow({ id, heading, steps, accent = '#FF1493' }) {
               >
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 className="text-[9px] sm:text-lg font-black uppercase leading-tight mb-1 sm:mb-2">{s.title}</h3>
-              <p className="text-[8px] sm:text-sm text-gray-300 font-medium leading-snug">{s.text}</p>
+              <h3 className="text-sm sm:text-lg font-black uppercase leading-tight mb-1 sm:mb-2">{s.title}</h3>
+              <p className="text-sm sm:text-sm text-gray-300 font-medium leading-snug">{s.text}</p>
               {i < steps.length - 1 && (
                 <ArrowRight className="absolute top-3 sm:top-8 -right-2.5 sm:-right-5 w-3 h-3 sm:w-7 sm:h-7 text-[#FFD600]" />
               )}
@@ -269,7 +269,7 @@ export function ChipCloud({ heading, chips }) {
               transition={{ duration: 0.3, delay: i * 0.05 }}
               whileHover={{ rotate: i % 2 ? 3 : -3, scale: 1.06 }}
               style={{ backgroundColor: c.color, color: c.dark ? '#111' : '#fff' }}
-              className={`text-[10px] sm:text-base font-black uppercase tracking-wide px-3 sm:px-6 py-1.5 sm:py-3 rounded-full shadow-md ${i % 2 ? 'rotate-1' : '-rotate-1'}`}
+              className={`text-sm sm:text-base font-black uppercase tracking-wide px-3 sm:px-6 py-1.5 sm:py-3 rounded-full shadow-md ${i % 2 ? 'rotate-1' : '-rotate-1'}`}
             >
               {c.label}
             </motion.span>
@@ -286,7 +286,7 @@ export function QuoteRow({ heading, quotes }) {
     <section className="relative py-6 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading {...heading} />
-        <div className="grid grid-cols-2 gap-3 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {quotes.map((q, i) => (
             <motion.figure
               key={q.name}
@@ -298,14 +298,14 @@ export function QuoteRow({ heading, quotes }) {
             >
               <Tape color={TAPES[i % 3]} className={`absolute -top-3 left-6 w-12 sm:w-16 ${i ? 'rotate-3' : '-rotate-3'}`} />
               <span className="font-display text-3xl sm:text-6xl leading-none text-[#FF1493]">“</span>
-              <blockquote className="text-[10px] sm:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed -mt-2 sm:-mt-4 mb-3 sm:mb-5">
+              <blockquote className="text-sm sm:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed -mt-2 sm:-mt-4 mb-3 sm:mb-5">
                 {q.quote}
               </blockquote>
               <figcaption className="flex items-center gap-2 sm:gap-3">
                 <img src={q.avatar} alt={q.name} className="w-7 h-7 sm:w-12 sm:h-12 rounded-full object-cover border border-gray-200" />
                 <div className="flex-1">
-                  <div className="text-[10px] sm:text-sm font-black text-gray-900">{q.name}</div>
-                  <div className="text-[8px] sm:text-xs font-semibold text-gray-600">{q.role}</div>
+                  <div className="text-sm sm:text-sm font-black text-gray-900">{q.name}</div>
+                  <div className="text-sm sm:text-xs font-semibold text-gray-600">{q.role}</div>
                 </div>
                 <div className="hidden sm:flex gap-0.5">
                   {[...Array(5)].map((_, s) => (
