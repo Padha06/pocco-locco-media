@@ -140,7 +140,7 @@ export default function JobsPage() {
                 <Megaphone className="absolute top-7 right-5 w-9 h-9 text-[#FF1493] hidden sm:block" />
                 <h2 className="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mt-5 mb-4">Campaign<br /><span className="text-[#FF1493]">Management Intern</span></h2>
                 <p className="text-sm sm:text-base leading-relaxed max-w-xl">Help turn a campaign brief into a live campaign. Work with the Pocco Locco team on campaign setup, day-to-day coordination and performance reporting across CPL and CPA campaigns.</p>
-                <a href={applyLink('Campaign Management Intern')} className="inline-flex items-center gap-4 mt-6 bg-[#FF1493] text-white rounded-full px-6 py-3 text-sm font-black uppercase hover:bg-black transition-colors">Apply for this internship <ArrowRight className="w-5 h-5" /></a>
+                <a href={applyLink('Campaign Management Intern')} className="inline-flex max-w-full flex-wrap items-center gap-2 mt-6 bg-[#FF1493] text-white rounded-full px-4 sm:px-6 py-3 text-sm font-black uppercase hover:bg-black transition-colors">Apply for this internship <ArrowRight className="w-5 h-5" /></a>
                 <p className="text-xs sm:text-sm mt-3 font-medium">Email your CV to <a className="underline break-all" href={applyLink('Campaign Management Intern')}>{CAREERS_EMAIL}</a></p>
               </article>
               <div className="flex flex-col gap-4">
