@@ -35,8 +35,13 @@ export default function Globe3D({ className = '', onReady }) {
     controls.addEventListener('start', () => { interacting = true; canvas.style.cursor = 'grabbing'; });
     controls.addEventListener('end', () => { interacting = false; canvas.style.cursor = 'grab'; });
     const key = new THREE.DirectionalLight(0xffffff, 3);
-    key.position.set(-3, 5, 4);
-    scene.add(key, new THREE.HemisphereLight(0xdaf5ff, 0x76643f, 2.5));
+    // Keep the same soft studio light facing the viewer throughout a full turn.
+    // OrbitControls moves the camera; attaching the lights prevents a dark back side.
+    key.position.set(-3, 4.75, -0.3);
+    const fill = new THREE.DirectionalLight(0xe5f7ff, 1.1);
+    fill.position.set(3, -1, 0);
+    camera.add(key, fill);
+    scene.add(camera, new THREE.HemisphereLight(0xdaf5ff, 0xbad9ef, 2.5));
     let disposed = false;
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('/assets/globe-360.glb', gltf => {
       const model = gltf.scene;
