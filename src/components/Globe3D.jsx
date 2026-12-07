@@ -1,44 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-// Reprint the local Earth map in the site's graphic, high-contrast palette.
-function brandTexture(image) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024; canvas.height = 512;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const land = new Uint8Array(canvas.width * canvas.height);
-  for (let i = 0; i < land.length; i++) {
-    const [r, g, b] = pixels.data.subarray(i * 4, i * 4 + 3);
-    land[i] = b > r * 1.12 && b > g * 0.9 ? 0 : 1;
-  }
-  for (let y = 0; y < canvas.height; y++) {
-    for (let x = 0; x < canvas.width; x++) {
-      const i = y * canvas.width + x;
-      const edge = land[i] && [
-        y * canvas.width + (x + 1) % canvas.width,
-        y * canvas.width + (x + canvas.width - 1) % canvas.width,
-        Math.max(0, y - 1) * canvas.width + x,
-        Math.min(canvas.height - 1, y + 1) * canvas.width + x,
-      ].some(n => !land[n]);
-      const color = edge ? [30, 17, 52] : land[i] ? [255, 214, 0] : [124, 58, 237];
-      pixels.data.set([...color, 255], i * 4);
-    }
-  }
-  ctx.putImageData(pixels, 0, 0);
-  ctx.strokeStyle = 'rgba(0,194,255,0.38)'; ctx.lineWidth = 1.2;
-  for (let x = 0; x <= canvas.width; x += canvas.width / 12) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-  }
-  for (let y = 0; y <= canvas.height; y += canvas.height / 6) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 export default function Globe3D({ className = '', onReady }) {
   const hostRef = useRef(null);
@@ -72,29 +36,34 @@ export default function Globe3D({ className = '', onReady }) {
     controls.addEventListener('end', () => { interacting = false; canvas.style.cursor = 'grab'; });
     const key = new THREE.DirectionalLight(0xffffff, 3);
     key.position.set(-3, 5, 4);
-    scene.add(key, new THREE.AmbientLight(0xffffff, 2));
-    const material = new THREE.MeshToonMaterial({ color: 0xffffff });
-    const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 80, 64), material);
-    earth.rotation.y = 2.6; scene.add(earth);
-    scene.add(new THREE.Mesh(
-      new THREE.SphereGeometry(1.022, 80, 64),
-      new THREE.MeshBasicMaterial({ color: 0x1e1134, side: THREE.BackSide }),
-    ));
-    const orbit = new THREE.Mesh(
-      new THREE.TorusGeometry(1.23, 0.018, 8, 160),
-      new THREE.MeshBasicMaterial({ color: 0xff1493 }),
-    );
-    orbit.rotation.set(1.18, 0.25, -0.4); scene.add(orbit);
+    scene.add(key, new THREE.HemisphereLight(0xdaf5ff, 0x76643f, 2.5));
     let disposed = false;
-    new THREE.TextureLoader().load('/assets/earth-daymap.jpg', texture => {
-      if (disposed) { texture.dispose(); return; }
-      try {
-        material.map = brandTexture(texture.image);
-        material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        material.needsUpdate = true; setReady(true); onReadyRef.current?.();
-      } catch { setFailed(true); }
-      texture.dispose();
+    new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('/assets/globe-360.glb', gltf => {
+      const model = gltf.scene;
+      if (disposed) { disposeModel(model); return; }
+      const bounds = new THREE.Box3().setFromObject(model);
+      const center = bounds.getCenter(new THREE.Vector3());
+      const size = bounds.getSize(new THREE.Vector3());
+      const scale = 2.3 / Math.max(size.x, size.y, size.z);
+      model.position.sub(center);
+      const globe = new THREE.Group();
+      globe.add(model);
+      globe.scale.setScalar(scale);
+      scene.add(globe);
+      setReady(true);
+      onReadyRef.current?.();
     }, undefined, () => { if (!disposed) setFailed(true); });
+    function disposeModel(root) {
+      root.traverse(object => {
+        if (!object.isMesh) return;
+        object.geometry.dispose();
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.forEach(material => {
+          Object.values(material).forEach(value => { if (value?.isTexture) value.dispose(); });
+          material.dispose();
+        });
+      });
+    }
     const resize = () => {
       const { width, height } = host.getBoundingClientRect();
       if (!width || !height) return;
@@ -129,10 +98,7 @@ export default function Globe3D({ className = '', onReady }) {
       disposed = true; cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect(); controls.dispose();
       host.removeEventListener('keydown', onKey); host.removeEventListener('focus', onFocus); host.removeEventListener('blur', onBlur);
-      scene.traverse(object => {
-        if (!object.isMesh) return;
-        object.geometry.dispose(); object.material.map?.dispose(); object.material.dispose();
-      });
+      disposeModel(scene);
       renderer.dispose(); canvas.remove();
     };
   }, []);
