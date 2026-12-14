@@ -37,7 +37,7 @@ export default function Navbar({ path = '/' }) {
     { name: 'PUBLISHERS', href: '/publishers' },
     { name: 'MEET THE TEAM', href: '/team' },
     { name: 'JOBS', href: '/jobs' },
-  ].map((link) => ({ ...link, active: link.href === path }));
+  ].map((link) => ({ ...link, active: link.href === path || (link.href !== "/" && path.startsWith(link.href + "/")) }));
 
   return (
     <header
