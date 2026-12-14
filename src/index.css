@@ -222,21 +222,6 @@ html { scroll-padding-top: 88px; }
   .inner-steps > div > svg { display: none; }
   .inner-steps h3 { font-size: 15px; }
   .inner-steps p { font-size: 14px; }
-  #contact { padding-top: 32px; padding-bottom: 24px; }
-  .contact-layout { gap: 28px; }
-  .contact-layout > div { grid-column: auto; grid-row: auto; min-width: 0; }
-  .contact-layout > div:last-child { display: none; }
-  .contact-layout h3 { font-size: 28px; margin-bottom: 16px; }
-  .contact-layout h4 { font-size: 22px; margin-top: 24px; margin-bottom: 12px; }
-  .contact-layout p { white-space: normal; }
-  .contact-layout a[href^="mailto:"] { overflow-wrap: anywhere; }
-  .contact-layout form > .grid { gap: 12px; }
-  .contact-layout form button { padding-left: 20px; padding-right: 8px; font-size: 14px; }
-  .growth-cta > .grid { grid-template-columns: 1fr; gap: 8px; }
-  .growth-cta > .grid > div { grid-column: auto; min-width: 0; }
-  .growth-cta > .grid > div:first-child { padding-bottom: 0; }
-  .growth-cta > .grid > div:nth-child(2) { max-width: 220px; justify-self: center; }
-  .growth-cta > .grid > div:last-child { display: none; }
   .footer-grid { gap: 24px 16px; }
   footer p, footer li, footer h4 { font-size: 14px; line-height: 1.6; }
   footer li a { display: inline-flex; align-items: center; min-height: 40px; }
@@ -297,4 +282,61 @@ html { scroll-padding-top: 88px; }
 }
 @media (max-width: 359px) {
   main .grid[class~="lg:grid-cols-4"] { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Contact composition: form, details and character stay together on the sky artwork. */
+#contact { padding-top: 32px; padding-bottom: 12px; }
+.contact-layout { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr); gap:24px; align-items:start; }
+.contact-layout > div { min-width:0; }
+#contact h2 { font-size:48px; margin-bottom:16px; }
+#contact h3 { font-size:34px; margin-bottom:14px; }
+#contact h4 { font-size:21px; margin:18px 0 10px; }
+#contact p { font-size:13px; line-height:1.5; white-space:normal; }
+#contact input, #contact textarea { min-width:0; min-height:40px; font-size:14px; padding:9px 12px; }
+#contact textarea { height:72px; }
+#contact a[href^="mailto:"] { overflow-wrap:anywhere; }
+#contact .contact-mascot { align-self:end; padding-top:20px; }
+#contact .contact-mascot > div { width:100%; }
+#contact .contact-details > div:last-child { flex-wrap:wrap; flex-direction:row; align-items:center; gap:10px; }
+#contact .contact-details > div:last-child > span { font-size:20px; }
+#contact form button { min-height:40px; margin-top:12px; }
+.growth-cta { padding-top:8px; }
+@media (min-width:768px) and (max-width:1023px) {
+  #contact h2 { font-size:40px; }
+  #contact h3 { font-size:30px; }
+  #contact h4 { font-size:18px; }
+  .contact-layout { gap:18px; }
+}
+@media (max-width:767px) {
+  #contact { padding-top:24px; padding-bottom:12px; }
+  .contact-layout { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:14px 18px; }
+  .contact-form { grid-column:1; grid-row:1 / span 2; }
+  .contact-details { grid-column:2; grid-row:1; }
+  #contact .contact-mascot { display:flex; grid-column:2; grid-row:2; align-self:end; padding:4px 8px 0; }
+  #contact .contact-mascot > div { max-width:190px; }
+  #contact h2 { font-size:clamp(26px,7vw,38px); margin-bottom:12px; }
+  #contact h3 { font-size:clamp(23px,6vw,30px); margin-bottom:12px; }
+  #contact h4 { font-size:18px; margin:12px 0 8px; }
+  #contact p { font-size:12px; line-height:1.45; }
+  #contact input, #contact textarea { min-height:44px; font-size:16px; padding:9px 8px; }
+  #contact .contact-form form > .grid { grid-template-columns:1fr; gap:8px; }
+  #contact textarea { height:88px; }
+  #contact .contact-details > div:last-child > span { font-size:17px; }
+  #contact .contact-details > div:last-child { gap:6px; }
+  #contact .contact-details > div:nth-of-type(2) { flex-wrap:wrap; }
+  #contact .contact-details > div:nth-of-type(2) input { flex:1 1 80px; width:0; }
+  #contact .contact-details > div:nth-of-type(2) button { padding:0 8px; font-size:12px; min-height:44px; }
+  #contact form button { font-size:11px; padding-left:12px; padding-right:5px; gap:6px; min-height:40px; }
+  .growth-cta h2 { font-size:clamp(24px,6vw,36px); line-height:1.05; }
+  .growth-cta p { font-size:12px; line-height:1.45; }
+  .growth-cta > .grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; }
+  .growth-cta > .grid > div:first-child { grid-column:span 7; padding-bottom:20px; }
+  .growth-cta > .grid > div:nth-child(2) { grid-column:span 5; }
+}
+@media(max-width:359px) {
+  .contact-layout { gap:12px; }
+  #contact h2 { font-size:26px; }
+  #contact h3 { font-size:22px; }
+  #contact h4 { font-size:16px; }
+  #contact p { font-size:11px; }
 }
