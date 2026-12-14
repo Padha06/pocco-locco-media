@@ -19,7 +19,7 @@ export default function PublishersPage() {
         mascot="/assets/mascot-blue-v2.webp"
         splat={null}
         mascotAlt="Pocco Locco publisher mascot"
-        primary={{ label: 'Join as a publisher', href: 'mailto:onboarding@Poccolocco.media?subject=Publisher%20enquiry' }}
+        primary={{ label: 'Join as a publisher', href: '/publishers/onboarding' }}
         secondary={{ label: 'How it works', href: '#how' }}
       />
 

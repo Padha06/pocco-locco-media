@@ -20,7 +20,7 @@ export default function AdvertisersPage() {
         splat={null}
         mascotAlt="Pocco Locco advertiser mascot"
         mascotLeft
-        primary={{ label: 'Start a campaign', href: 'mailto:onboarding@Poccolocco.media?subject=Advertiser%20enquiry' }}
+        primary={{ label: 'Start a campaign', href: '/advertisers/onboarding' }}
         secondary={{ label: 'See case studies', href: '/#cases' }}
       />
 
