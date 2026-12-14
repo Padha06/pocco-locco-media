@@ -103,7 +103,7 @@ export default function JobsPage() {
             {/* Header: megaphone (left), OPENINGS (centre), yellow brush note (right) */}
             <div className="grid grid-cols-12 items-center gap-1 sm:gap-4 mb-4 sm:mb-6 pr-8 sm:pr-10">
               <div className="col-span-3 sm:col-span-2 relative">
-                <motion.img
+                <motion.img loading="lazy" decoding="async"
                   src="/assets/jobs-mic-v2.webp"
                   alt=""
                   aria-hidden="true"
@@ -120,10 +120,10 @@ export default function JobsPage() {
                 transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.05 }}
                 className="col-span-6 sm:col-span-7 flex justify-center"
               >
-                <img src="/assets/jobs-openings-v3.webp" alt="Openings" className="w-full max-w-[680px] h-auto" />
+                <img loading="lazy" decoding="async" src="/assets/jobs-openings-v3.webp" alt="Openings" className="w-full max-w-[680px] h-auto" />
               </motion.h1>
 
-              <motion.img
+              <motion.img loading="lazy" decoding="async"
                 src="/assets/jobs-learn-note.webp"
                 alt="Learn, execute, make an impact"
                 initial={{ rotate: 12, opacity: 0, y: -10 }}
@@ -140,7 +140,7 @@ export default function JobsPage() {
                 <Megaphone className="absolute top-7 right-5 w-9 h-9 text-[#FF1493] hidden sm:block" />
                 <h2 className="font-display uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mt-5 mb-4">Campaign<br /><span className="text-[#FF1493]">Management Intern</span></h2>
                 <p className="text-sm sm:text-base leading-relaxed max-w-xl">Help turn a campaign brief into a live campaign. Work with the Pocco Locco team on campaign setup, day-to-day coordination and performance reporting across CPL and CPA campaigns.</p>
-                <a href={applyLink('Campaign Management Intern')} className="inline-flex items-center gap-4 mt-6 bg-[#FF1493] text-white rounded-full px-6 py-3 text-sm font-black uppercase hover:bg-black transition-colors">Apply for this internship <ArrowRight className="w-5 h-5" /></a>
+                <a href={applyLink('Campaign Management Intern')} className="inline-flex max-w-full flex-wrap items-center gap-2 mt-6 bg-[#FF1493] text-white rounded-full px-4 sm:px-6 py-3 text-sm font-black uppercase hover:bg-black transition-colors">Apply for this internship <ArrowRight className="w-5 h-5" /></a>
                 <p className="text-xs sm:text-sm mt-3 font-medium">Email your CV to <a className="underline break-all" href={applyLink('Campaign Management Intern')}>{CAREERS_EMAIL}</a></p>
               </article>
               <div className="flex flex-col gap-4">
@@ -162,7 +162,7 @@ export default function JobsPage() {
 
             {/* Bottom: character (bottom-left corner), CTA (centre), brush note (right) */}
             <div className="relative mt-3 sm:mt-5 grid grid-cols-12 items-end gap-2">
-              <motion.img
+              <motion.img loading="lazy" decoding="async"
                 src="/assets/jobs-guy-v2.webp"
                 alt="Pocco Locco team member working on a laptop"
                 initial={{ opacity: 0, y: 20 }}
@@ -184,7 +184,7 @@ export default function JobsPage() {
                 </motion.a>
               </div>
               <div className="col-span-6 sm:col-span-3 order-2 sm:order-3 flex justify-end pb-2 sm:pb-4">
-                <motion.img
+                <motion.img loading="lazy" decoding="async"
                   src="/assets/jobs-crazier-v2.webp"
                   alt="Be part of something crazier!"
                   animate={{ rotate: [-3, 2, -3] }}

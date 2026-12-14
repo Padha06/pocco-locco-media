@@ -77,7 +77,7 @@ function MemberCard({ m, index }) {
     >
       {/* Photo with its paint splash and speech bubble (background keyed out), role tag on top */}
       <div className="relative aspect-[3/2] px-2 pt-2">
-        <img
+        <img loading="lazy" decoding="async"
           src={m.photo}
           alt={`${m.name}, ${m.role}`}
           className="w-full h-full object-contain object-bottom"
@@ -238,7 +238,7 @@ export default function TeamPage() {
               </p>
               <Sparkle color={PINK} className="absolute -left-6 -top-4 w-8 sm:w-10" />
             </motion.div>
-            <motion.img
+            <motion.img loading="lazy" decoding="async"
               src="/assets/hero-brain-cart.png"
               alt=""
               initial={{ opacity: 0, x: 40, rotate: 10 }}
