@@ -275,19 +275,19 @@ export default function ContactAndCta() {
       </div>
 
       {/* FOOTER */}
-      <footer className="bg-black text-white pt-6 sm:pt-8 pb-5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <footer className="site-footer">
+        <div className="footer-inner">
 
-          <div className="footer-grid grid grid-cols-2 lg:grid-cols-12 gap-x-2 gap-y-4 lg:gap-4 mb-5 sm:mb-6">
+          <div className="site-footer-grid">
 
             {/* Logo column */}
-            <div className="col-span-2 flex lg:block items-center gap-3">
+            <div className="footer-brand">
               <img loading="lazy" decoding="async"
                 src="/assets/logo.webp"
                 alt="Pocco Locco Media"
-                className="h-12 sm:h-16 w-auto object-contain lg:mb-2"
+                className="footer-logo"
               />
-              <p className="text-sm sm:text-xs text-gray-300 font-semibold leading-snug max-w-[220px]">
+              <p className="footer-tagline">
                 Your success is our mission. Brands go crazy, results go further.
               </p>
             </div>
@@ -298,11 +298,11 @@ export default function ContactAndCta() {
               { title: 'PUBLISHERS', links: [['Overview', '/publishers'], ['How It Works', '/publishers#how'], ['FAQ', '#faq'], ['Contact Us', '#contact']] },
               { title: 'LET’S TALK', links: [['Support', '#contact'], ['Events', '#contact'], ['Partnerships', '#contact'], ['Let’s Talk', '#contact']] },
             ].map((col) => (
-              <div key={col.title} className="col-span-1 lg:col-span-2">
-                <h4 className="text-sm sm:text-sm font-black text-white uppercase tracking-wide mb-1 sm:mb-2">
+              <div key={col.title} className="footer-links">
+                <h4 className="footer-heading">
                   {col.title}
                 </h4>
-                <ul className="space-y-2 text-sm sm:text-[13px] font-medium text-gray-300">
+                <ul className="footer-link-list">
                   {col.links.map(([label, href]) => (
                     <li key={label}>
                       <a href={href} className="hover:text-[#FF1493] transition-colors">{label}</a>
@@ -312,16 +312,16 @@ export default function ContactAndCta() {
               </div>
             ))}
 
-            <div className="col-span-2 flex lg:block items-center gap-3">
-              <h4 className="text-sm sm:text-sm font-black text-white lg:mb-2 whitespace-nowrap">Follow Us</h4>
+            <div className="footer-social">
+              <h4 className="footer-heading">Follow Us</h4>
               <div>
-                <SocialRow variant="light" size="w-11 h-11" />
+                <SocialRow variant="light" size="w-6 h-6" />
               </div>
             </div>
 
           </div>
 
-          <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-sm sm:text-xs font-medium text-gray-300 gap-2 sm:gap-3">
+          <div className="footer-legal">
             <p>© {new Date().getFullYear()} Pocco Locco Media. All rights reserved.</p>
             <div className="flex items-center gap-2">
               <a href="#privacy" className="hover:text-white">Privacy Policy</a>
