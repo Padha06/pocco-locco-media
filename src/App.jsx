@@ -12,6 +12,7 @@ const PublishersPage = lazy(() => import('./pages/PublishersPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const TeamPage = lazy(() => import('./pages/TeamPage'));
 const JobsPage = lazy(() => import('./pages/JobsPage'));
+const OnboardingPage = lazy(() => import('./pages/OnboardingPage'));
 import { useLocation } from './router';
 
 function HomePage() {
@@ -33,6 +34,8 @@ function HomePage() {
 
 const PAGES = {
   '/advertisers': AdvertisersPage,
+  '/advertisers/onboarding': OnboardingPage,
+  '/publishers/onboarding': OnboardingPage,
   '/publishers': PublishersPage,
   '/about': AboutPage,
   '/team': TeamPage,
