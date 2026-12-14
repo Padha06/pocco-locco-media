@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Megaphone, ArrowRight, X } from 'lucide-react';
 import ContactAndCta from '../components/ContactAndCta';
 
-const CAREERS_EMAIL = 'info@poccoloccomedia.com';
+const CAREERS_EMAIL = 'Info@Poccolocco.media';
 
 const applyLink = (role) =>
   `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${role}`)}`;
