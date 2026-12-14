@@ -1,10 +1,8 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'motion/react';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, TrendingUp, Globe2, BadgeDollarSign } from 'lucide-react';
 import HeroTitle from './HeroTitle';
-
-// Text that circles the hero's play button; change it once the client's video is decided
-const VIDEO_LABEL = 'Watch how we work';
+import './HeroStats.css';
 
 // Loose pencil sketches + outline star that fill the hero's bottom-left corner
 function LeftSketches({ className }) {
@@ -132,7 +130,7 @@ export default function Hero() {
       {/* RIGHT ARTWORK: the client's banner (mascot, sun, splashes, soot ball).
           On desktop it is pinned to the section's bottom-right like the client mockup. */}
       <div
-        className="hero-art absolute right-0 top-[92px] w-[56%] sm:right-0 sm:top-28 sm:w-[52%] lg:top-auto lg:bottom-0 lg:w-[55%] max-w-[820px] aspect-[1120/928] z-10"
+        className="hero-art hero-art-with-stats absolute right-0 top-[92px] w-[56%] sm:right-0 sm:top-28 sm:w-[52%] lg:top-auto lg:bottom-0 lg:w-[55%] max-w-[820px] aspect-[1120/928] z-10"
       >
 
         {/* Mascot in cart (transparent PNG with blue/pink/yellow splashes and soot ball) */}
@@ -156,55 +154,19 @@ export default function Hero() {
           <YellowCrown className="w-full h-auto" />
         </motion.div>
 
-        {/* Pink play button just past the sun's right edge (the artwork ends at ~84% across here),
-            with "WATCH THE VIDEO" curving round its OUTER side only, over plain paper, so no
-            text sits on the artwork */}
-        <div className="absolute left-[84%] sm:left-[87.5%] lg:left-[88%] xl:left-[90%] top-[26%] -translate-x-1/2 -translate-y-1/2 z-20 w-[60px] h-[60px] sm:w-[84px] sm:h-[84px] lg:w-[116px] lg:h-[116px] flex items-center justify-center">
-          <motion.svg
-            viewBox="0 0 100 100"
-            initial={{ opacity: 0, x: 6 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 1.1 }}
-            className="hidden sm:block absolute inset-0 w-full h-full overflow-visible pointer-events-none select-none"
-            aria-hidden="true"
-          >
-            <defs>
-              {/* right-hand arc of the circle, from just past the top (-100deg) round to just past the bottom (+100deg) */}
-              <path id="videoArc" d="M43.06 10.61 A40 40 0 1 1 43.06 89.39" />
-            </defs>
-            <text
-              fontSize="11"
-              fontWeight="900"
-              fill="#111"
-              letterSpacing="0"
-              style={{ fontFamily: "'Montserrat', 'Arial Black', sans-serif", textTransform: 'uppercase' }}
-            >
-              <textPath href="#videoArc" startOffset="50%" textAnchor="middle" textLength="136" lengthAdjust="spacingAndGlyphs">
-                {VIDEO_LABEL}
-              </textPath>
-            </text>
-          </motion.svg>
-
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.9 }}
-            whileHover={{ scale: 1.12 }}
-            whileTap={{ scale: 0.9 }}
-            title={VIDEO_LABEL}
-            aria-label={VIDEO_LABEL}
-            className="relative flex w-7 h-7 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-[#FF1493] items-center justify-center text-white shadow-lg shadow-pink-500/40"
-          >
-            {/* small pulse ring (kept tight so it doesn't spread onto the artwork) */}
-            <motion.span
-              aria-hidden="true"
-              animate={{ scale: [1, 1.35], opacity: [0.45, 0] }}
-              transition={{ repeat: Infinity, duration: 1.6, ease: 'easeOut' }}
-              className="absolute inset-0 rounded-full bg-[#FF1493]"
-            />
-            <Play className="relative w-3 h-3 sm:w-4 sm:h-4 lg:w-5 lg:h-5 fill-white ml-0.5" />
-          </motion.button>
+        <div className="hero-stat-cards" aria-label="Pocco Locco results">
+          <div className="hero-stat-card hero-stat-leads">
+            <div><span>Leads generated</span><strong>125K</strong></div>
+            <TrendingUp aria-hidden="true" />
+          </div>
+          <div className="hero-stat-card hero-stat-countries">
+            <Globe2 aria-hidden="true" />
+            <div><span>Countries</span><strong>15+</strong></div>
+          </div>
+          <div className="hero-stat-card hero-stat-payouts">
+            <BadgeDollarSign aria-hidden="true" />
+            <div><span>Payouts processed</span><strong>Weekly</strong></div>
+          </div>
         </div>
       </div>
     </section>

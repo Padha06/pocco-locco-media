@@ -1,0 +1,22 @@
+.hero-stat-cards{position:absolute;right:2%;top:12%;width:32%;display:grid;gap:14px;z-index:25;pointer-events:none}
+.hero-stat-card{background:#fffffff5;border:1px solid #fff;border-radius:16px;box-shadow:0 7px 25px #1111110d;display:flex;align-items:center;gap:12px;padding:17px 15px;min-height:92px}
+.hero-stat-card>div{min-width:0;flex:1}
+.hero-stat-card span{display:block;color:#747780;font:600 11px/1.3 'Plus Jakarta Sans',sans-serif;margin-bottom:4px}
+.hero-stat-card strong{display:block;font:900 clamp(25px,2.7vw,38px)/1.05 'Outfit',sans-serif;letter-spacing:-.7px;color:#111}
+.hero-stat-card>svg{width:34px;height:34px;flex-shrink:0;stroke-width:2}
+.hero-stat-leads strong,.hero-stat-leads>svg{color:#27b94e}
+.hero-stat-leads>svg{width:39px;height:39px}
+.hero-stat-countries>svg{color:#00aeef}
+.hero-stat-payouts>svg{color:#efbf00;fill:#fff4a5}
+@media(min-width:640px) and (max-width:1023px){.hero-stat-cards{right:1%;width:36%;top:10%;gap:10px}.hero-stat-card{padding:12px 10px;min-height:76px;gap:8px;border-radius:12px}.hero-stat-card>svg,.hero-stat-leads>svg{width:25px;height:25px}.hero-stat-card strong{font-size:27px}.hero-stat-card span{font-size:10px}}
+@media(max-width:639px){
+  #home .hero-art.hero-art-with-stats{width:min(96%,390px);margin-top:20px}
+  #home .hero-art-with-stats>div:first-child{left:-7%;right:7%}
+  .hero-stat-cards{right:1%;top:6%;width:39%;gap:8px}
+  .hero-stat-card{border-radius:12px;padding:10px 9px;min-height:70px;gap:7px}
+  .hero-stat-card>svg,.hero-stat-leads>svg{width:25px;height:25px}
+  .hero-stat-card span{font-size:10px;line-height:1.25;margin-bottom:3px}
+  .hero-stat-card strong{font-size:27px;letter-spacing:-.5px}
+  .hero-stat-payouts strong{font-size:25px}
+}
+@media(max-width:359px){.hero-stat-card{min-height:66px;padding:8px;gap:5px}.hero-stat-card span{font-size:9px}.hero-stat-card strong{font-size:24px}.hero-stat-payouts strong{font-size:21px}.hero-stat-card>svg,.hero-stat-leads>svg{width:21px;height:21px}.hero-stat-cards{gap:7px;top:4%}}
