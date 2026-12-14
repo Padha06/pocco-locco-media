@@ -101,11 +101,19 @@ export default function ContactAndCta() {
                       The Netherlands
                     </span>
                   </p>
-                  <p className="flex items-center gap-1.5 sm:gap-3 text-sm sm:text-sm whitespace-nowrap">
-                    <Mail className="w-3 h-3 sm:w-5 sm:h-5 text-black shrink-0" />
-                    <a href="mailto:info@poccoloccomedia.com" className="hover:text-[#FF1493]">
-                      info@poccoloccomedia.com
-                    </a>
+                  <p className="flex items-start gap-1.5 sm:gap-3">
+                    <Mail className="w-3 h-3 sm:w-5 sm:h-5 text-black shrink-0 mt-1" />
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-bold">Join the team</span>
+                      <a href="mailto:Info@Poccolocco.media" className="hover:text-[#FF1493]">Info@Poccolocco.media</a>
+                    </span>
+                  </p>
+                  <p className="flex items-start gap-1.5 sm:gap-3">
+                    <Mail className="w-3 h-3 sm:w-5 sm:h-5 text-black shrink-0 mt-1" />
+                    <span className="min-w-0">
+                      <span className="block text-[11px] font-bold">Publishers &amp; advertisers</span>
+                      <a href="mailto:onboarding@Poccolocco.media" className="hover:text-[#FF1493]">onboarding@Poccolocco.media</a>
+                    </span>
                   </p>
                 </div>
 
