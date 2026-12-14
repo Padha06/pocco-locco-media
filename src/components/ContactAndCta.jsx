@@ -56,22 +56,22 @@ export default function ContactAndCta() {
         {/* CONTACT US SECTION */}
         <section id="contact" className="relative pt-4 sm:pt-10 pb-1 sm:pb-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="contact-layout grid grid-cols-1 lg:grid-cols-12 gap-x-3 gap-y-1 lg:gap-10 items-start relative z-10">
+            <div className="contact-layout relative z-10">
 
               {/* Left Column: Form */}
-              <div className="order-1 lg:col-span-5">
+              <div className="contact-form">
                 <h2 className="font-display text-2xl sm:text-5xl text-black uppercase leading-none mb-2 sm:mb-5">
                   CONTACT <span className="text-[#FF1493]">US</span>
                 </h2>
 
-                <form onSubmit={handleSubmit} className="space-y-3">
+                <form onSubmit={handleSubmit} className="space-y-2">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-2.5">
                     <input type="text" required placeholder="Your Name *" value={formData.name} onChange={update('name')} className={inputClass} />
                     <input type="email" required placeholder="Your Email Address *" value={formData.email} onChange={update('email')} className={inputClass} />
                   </div>
                   <input type="tel" placeholder="Your Phone Number" value={formData.phone} onChange={update('phone')} className={inputClass} />
                   <input type="text" required placeholder="What's the Subject?" value={formData.subject} onChange={update('subject')} className={inputClass} />
-                  <textarea rows="2" required placeholder="Your Message..." value={formData.message} onChange={update('message')} className={`${inputClass} resize-y min-h-32`} />
+                  <textarea rows="2" required placeholder="Your Message..." value={formData.message} onChange={update('message')} className={`${inputClass} resize-y contact-message`} />
 
                   <motion.button
                     type="submit"
@@ -88,7 +88,7 @@ export default function ContactAndCta() {
               </div>
 
               {/* Middle Column: Get In Touch, Newsletter, Social */}
-              <div className="order-2 lg:col-span-4 lg:pl-2">
+              <div className="contact-details">
                 <h3 className="font-display text-base sm:text-4xl text-black uppercase leading-none mb-1.5 sm:mb-4">
                   GET IN TOUCH
                 </h3>
@@ -138,13 +138,13 @@ export default function ContactAndCta() {
                   <span className="font-display text-sm sm:text-2xl text-black uppercase leading-none">
                     FOLLOW US
                   </span>
-                  <SocialRow variant="dark" size="w-11 h-11 sm:w-8 sm:h-8" />
+                  <SocialRow variant="dark" size="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
               </div>
 
               {/* Right Column: Let's Talk mascot */}
-              <div className="order-3 lg:col-span-3 flex justify-center lg:justify-end lg:-mr-6">
-                <motion.div whileHover={{ scale: 1.04, rotate: -1 }} className="relative w-full max-w-[110px] sm:max-w-[340px] lg:max-w-[380px]">
+              <div className="contact-mascot flex justify-center">
+                <motion.div whileHover={{ scale: 1.04, rotate: -1 }} className="relative w-full max-w-[380px]">
                   <img loading="lazy" decoding="async"
                     src="/assets/contact-girl-hd.webp"
                     alt="Pocco Locco Let's Talk Mascot"
@@ -179,7 +179,7 @@ export default function ContactAndCta() {
         </section>
 
         {/* READY TO GROW WITH POCCO LOCCO? */}
-        <section ref={ctaRef} className="growth-cta relative pt-8">
+        <section ref={ctaRef} className="growth-cta relative pt-2">
           {/* Doodles scattered across the band, positioned like the client's footer artwork */}
           <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
             <DoodleStar className="absolute top-[10%] left-[1.5%] w-4 sm:w-6 h-auto text-black fill-[#FF1493] stroke-[5]" />
@@ -214,7 +214,7 @@ export default function ContactAndCta() {
                 READY TO GROW <br />
                 WITH <span className="text-[#FF1493]">POCCO LOCCO?</span>
               </h2>
-              <p className="text-sm sm:text-base text-gray-900 font-semibold mb-3 sm:mb-5 leading-snug">
+              <p className="text-[10px] sm:text-base text-gray-900 font-semibold mb-3 sm:mb-5 leading-snug">
                 Let’s build something amazing together.<br />
                 More traffic. More conversions. More growth.
               </p>
@@ -224,7 +224,7 @@ export default function ContactAndCta() {
                 onClick={() => confetti({ particleCount: 60, colors: ['#FF1493', '#FFD600', '#0099FF'] })}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="group inline-flex items-center gap-4 sm:gap-10 bg-black text-white text-sm sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-7 pr-1 sm:pr-1.5 py-1 sm:py-1.5 rounded-full hover:bg-neutral-900 transition-all shadow-xl"
+                className="group inline-flex items-center gap-4 sm:gap-10 bg-black text-white text-[10px] sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-7 pr-1 sm:pr-1.5 py-1 sm:py-1.5 rounded-full hover:bg-neutral-900 transition-all shadow-xl"
               >
                 <span className="inline-flex items-center gap-1 sm:gap-2">LET’S TALK <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 stroke-[2.5]" /></span>
                 <span className="w-6 h-6 sm:w-9 sm:h-9 rounded-full bg-[#FF1493] flex items-center justify-center text-white transition-transform group-hover:translate-x-1">
@@ -235,7 +235,7 @@ export default function ContactAndCta() {
 
             {/* Center: Rocket Brain Mascot, seated on the footer's top edge like the client artwork */}
             <div className="col-span-5 lg:col-span-4 flex justify-center self-end -mb-px">
-              <motion.img loading="lazy" decoding="async"
+              <motion.img
                 src="/assets/cta-rocket-v3.webp"
                 alt="Pocco Locco Rocket Brain Mascot"
                 style={{ x: rocketX }}
