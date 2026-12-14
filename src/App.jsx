@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import HowWeMakeItLoco from './components/HowWeMakeItLoco';
@@ -6,11 +7,11 @@ import GlobalMetrics from './components/GlobalMetrics';
 import AboutSection from './components/AboutSection';
 import VerticalsAndPartners from './components/VerticalsAndPartners';
 import ContactAndCta from './components/ContactAndCta';
-import AdvertisersPage from './pages/AdvertisersPage';
-import PublishersPage from './pages/PublishersPage';
-import AboutPage from './pages/AboutPage';
-import TeamPage from './pages/TeamPage';
-import JobsPage from './pages/JobsPage';
+const AdvertisersPage = lazy(() => import('./pages/AdvertisersPage'));
+const PublishersPage = lazy(() => import('./pages/PublishersPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const TeamPage = lazy(() => import('./pages/TeamPage'));
+const JobsPage = lazy(() => import('./pages/JobsPage'));
 import { useLocation } from './router';
 
 function HomePage() {
@@ -43,11 +44,11 @@ export default function App() {
   const Page = PAGES[path.replace(/\/+$/, '')] || HomePage;
 
   return (
-    <div className="min-h-screen bg-paper text-gray-900 selection:bg-[#FF1B7A] selection:text-white relative">
+    <MotionConfig reducedMotion="user"><div className="min-h-screen bg-paper text-gray-900 selection:bg-[#FF1B7A] selection:text-white relative">
       <Navbar path={path} />
       <main key={path}>
-        <Page />
+        <Suspense fallback={<div role="status" className="min-h-[50vh] pt-32 text-center">Loading page…</div>}><Page /></Suspense>
       </main>
-    </div>
+    </div></MotionConfig>
   );
 }
