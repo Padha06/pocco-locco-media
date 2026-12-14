@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { ArrowRight, Play } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import HeroTitle from './HeroTitle';
 
 // Text that circles the hero's play button; change it once the client's video is decided
@@ -47,8 +46,6 @@ function YellowCrown({ className }) {
 
 export default function Hero() {
   const containerRef = useRef(null);
-  const [animationKey, setAnimationKey] = useState(0);
-  const [balloonPopped, setBalloonPopped] = useState(false);
 
   // Scroll parallax linking
   const { scrollYProgress } = useScroll({
@@ -62,35 +59,6 @@ export default function Hero() {
     restDelta: 0.001,
   });
   const mascotY = useTransform(smoothProgress, [0, 1], [0, 60]);
-
-  // Cart crash into the paint balloon on load
-  useEffect(() => {
-    setBalloonPopped(false);
-
-    const popTimer = setTimeout(() => {
-      setBalloonPopped(true);
-      if (!window.matchMedia('(max-width: 639px), (prefers-reduced-motion: reduce)').matches) confetti({
-        particleCount: 65,
-        spread: 90,
-        origin: { x: 0.68, y: 0.6 },
-        colors: ['#00B4D8', '#FF1493', '#FFD600', '#10B981'],
-      });
-    }, 800);
-
-    return () => clearTimeout(popTimer);
-  }, [animationKey]);
-
-  const triggerReplay = () => setAnimationKey((prev) => prev + 1);
-
-  const fireCtaConfetti = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    confetti({
-      particleCount: 50,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#FF1493', '#FFD600', '#00B4D8'],
-    });
-  };
 
   return (
     <section
@@ -139,7 +107,6 @@ export default function Hero() {
             >
               <motion.a
                 href="/advertisers"
-                onClick={fireCtaConfetti}
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 className="group inline-flex items-center gap-2 sm:gap-4 bg-[#FF1493] text-white text-sm sm:text-sm font-black tracking-wide uppercase pl-3.5 sm:pl-6 pr-3 sm:pr-5 py-2.5 sm:py-3.5 rounded-full whitespace-nowrap hover:bg-pink-600 transition-all shadow-md shadow-pink-500/25"
@@ -165,49 +132,18 @@ export default function Hero() {
       {/* RIGHT ARTWORK: the client's banner (mascot, sun, splashes, soot ball).
           On desktop it is pinned to the section's bottom-right like the client mockup. */}
       <div
-        key={animationKey}
         className="hero-art absolute right-0 top-[92px] w-[56%] sm:right-0 sm:top-28 sm:w-[52%] lg:top-auto lg:bottom-0 lg:w-[55%] max-w-[820px] aspect-[1120/928] z-10"
       >
-
-        {/* Paint balloon that pops when the cart lands */}
-        <AnimatePresence>
-          {!balloonPopped && (
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: [0, 1.2, 1], opacity: 1 }}
-              exit={{ scale: 2.2, opacity: 0, filter: 'blur(8px)', transition: { duration: 0.15 } }}
-              transition={{ duration: 0.4 }}
-              className="absolute z-30 w-[11%] bottom-[18%] left-[4%] pointer-events-none"
-            >
-              <svg viewBox="0 0 100 120" className="w-full h-auto drop-shadow-xl">
-                <defs>
-                  <radialGradient id="balloonGrad" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stopColor="#7dd3fc" />
-                    <stop offset="40%" stopColor="#00B4D8" />
-                    <stop offset="85%" stopColor="#FF1493" />
-                  </radialGradient>
-                </defs>
-                <path
-                  d="M50 10 C20 10, 10 40, 10 70 C10 100, 35 115, 48 118 L46 122 L54 122 L52 118 C65 115, 90 100, 90 70 C90 40, 80 10, 50 10 Z"
-                  fill="url(#balloonGrad)"
-                />
-                <ellipse cx="32" cy="38" rx="14" ry="22" fill="#ffffff" opacity="0.6" transform="rotate(-25 32 38)" />
-              </svg>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* Mascot in cart (transparent PNG with blue/pink/yellow splashes and soot ball) */}
         <motion.div style={{ y: mascotY }} className="absolute inset-0">
           <motion.img
             src="/assets/hero-banner-v4.webp" fetchPriority="high" decoding="async" width="1120" height="928"
             alt="Pocco Locco Brain Mascot in Shopping Cart with Paint Splatter and Soot Monster"
-            initial={{ x: 260, y: -100, rotate: 18, scale: 0.7, opacity: 0 }}
-            animate={{ x: 0, y: 0, rotate: [18, -6, 2, 0], scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            onClick={triggerReplay}
-            title="Click to replay the cart crash!"
-            className="w-full h-full object-contain cursor-pointer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className="w-full h-full object-contain"
           />
         </motion.div>
 
