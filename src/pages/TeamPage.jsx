@@ -246,7 +246,7 @@ export default function TeamPage() {
               viewport={{ once: true }}
               transition={{ type: 'spring', stiffness: 160, damping: 14 }}
               className="hidden sm:block absolute right-0 -bottom-8 w-28 lg:w-36 h-auto drop-shadow-xl"
-            />
+            width="907" height="1173" />
           </div>
         </div>
       </section>
