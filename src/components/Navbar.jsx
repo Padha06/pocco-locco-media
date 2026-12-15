@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import confetti from 'canvas-confetti';
+const confetti = options => import('canvas-confetti').then(({ default: fire }) => fire(options));
 
 export default function Navbar({ path = '/' }) {
   const [scrolled, setScrolled] = useState(false);
@@ -37,7 +37,7 @@ export default function Navbar({ path = '/' }) {
     { name: 'PUBLISHERS', href: '/publishers' },
     { name: 'MEET THE TEAM', href: '/team' },
     { name: 'JOBS', href: '/jobs' },
-  ].map((link) => ({ ...link, active: link.href === path || (link.href !== "/" && path.startsWith(link.href + "/")) }));
+  ].map((link) => ({ ...link, active: (link.href === '/advertisers' && path === '/case-studies') || link.href === path || (link.href !== "/" && path.startsWith(link.href + "/")) }));
 
   return (
     <header
@@ -65,7 +65,7 @@ export default function Navbar({ path = '/' }) {
                   ? 'h-9 sm:h-11 lg:h-12'
                   : 'h-16 sm:h-20 lg:h-24'
               }`}
-            />
+            width="480" height="227" />
           </motion.a>
 
           {/* Desktop Nav Links: Smoothly adjusts size & gap on scroll */}

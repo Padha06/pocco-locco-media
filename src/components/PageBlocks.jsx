@@ -1,4 +1,5 @@
 import React from 'react';
+import { imageDimensions } from '../imageDimensions';
 import { motion } from 'motion/react';
 import { ArrowRight, Star as StarIcon } from 'lucide-react';
 import { CraftScatter, Splat, Sparkle, Star, Tape } from './CraftDecor';
@@ -74,7 +75,7 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-12 gap-3 lg:gap-10 items-center">
         <div className={`col-span-7 ${mascotLeft ? 'order-2' : ''}`}>
           <motion.span
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             style={{ backgroundColor: accent }}
             className="inline-block text-white text-sm sm:text-xs font-black tracking-widest uppercase px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full -rotate-2 mb-2 sm:mb-4"
@@ -82,7 +83,7 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
             {eyebrow}
           </motion.span>
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
             className="font-display text-[30px] sm:text-6xl lg:text-[84px] text-black uppercase leading-[0.98] mb-2 sm:mb-5"
@@ -92,7 +93,7 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
             <span style={{ color: accent }}>{highlight}</span>
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.15 }}
             className="text-sm sm:text-base lg:text-lg text-gray-800 font-medium leading-snug sm:leading-relaxed max-w-xl mb-4 sm:mb-7"
@@ -100,7 +101,7 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
             {text}
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.25 }}
             className="flex flex-wrap items-center gap-2 sm:gap-4"
@@ -114,10 +115,10 @@ export function PageHero({ eyebrow, plain, highlight, accent, text, mascot, masc
           {splat && <Splat color={splat} className="absolute w-[110%] h-auto opacity-90 -rotate-6" />}
           <Star fill="#FFD600" className="absolute -top-2 left-[6%] w-6 sm:w-12 h-auto z-20" />
           <Sparkle color={accent} className="absolute bottom-[8%] right-[2%] w-5 sm:w-10 h-auto z-20" />
-          <motion.img loading="lazy" decoding="async"
-            src={mascot}
+          <motion.img loading="eager" fetchPriority="high" decoding="async"
+            src={mascot} width={imageDimensions[mascot]?.width} height={imageDimensions[mascot]?.height}
             alt={mascotAlt}
-            initial={{ opacity: 0, scale: 0.4, y: 40, rotate: -12 }}
+            initial={false}
             animate={{ opacity: 1, scale: [0.4, 1.1, 1], y: 0, rotate: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ scale: 1.05, rotate: -3 }}

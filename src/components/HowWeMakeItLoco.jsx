@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, ArrowRight } from 'lucide-react';
 import { DoodleCrown } from './Doodles';
-import confetti from 'canvas-confetti';
+const confetti = options => import('canvas-confetti').then(({ default: fire }) => fire(options));
 
 // Gesture beats for each mascot. The artwork is a single image, so a gesture is a
 // lean/shake toward the raised fingers with comic flash lines, not moving fingers.
@@ -205,7 +205,7 @@ export default function HowWeMakeItLoco() {
                 animate={{ rotate: [-2, 2, -2], y: [0, -2, 0] }}
                 transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
                 className="absolute -left-7 sm:-left-12 lg:-left-14 top-1/2 -translate-y-[48%] w-8 h-8 sm:w-16 sm:h-16 lg:w-20 lg:h-20 object-contain pointer-events-none select-none drop-shadow-[0_4px_12px_rgba(255,214,0,0.25)]"
-              />
+              width="185" height="170" />
 
               {/* Centered Heading with distinct space between each word */}
               <h2 className="font-display text-2xl sm:text-5xl lg:text-[56px] uppercase drop-shadow-md text-center inline-flex items-center justify-center flex-wrap gap-x-3 sm:gap-x-4.5">
@@ -223,7 +223,7 @@ export default function HowWeMakeItLoco() {
                 animate={{ rotate: [2, -2, 2], y: [0, -2, 0] }}
                 transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
                 className="absolute -right-7 sm:-right-12 lg:-right-14 top-1/2 -translate-y-[48%] w-8 h-8 sm:w-16 sm:h-16 lg:w-20 lg:h-20 object-contain pointer-events-none select-none drop-shadow-[0_4px_12px_rgba(255,214,0,0.25)]"
-              />
+              width="185" height="170" />
             </motion.div>
           </div>
 
@@ -309,7 +309,7 @@ export default function HowWeMakeItLoco() {
               {/* Left Column: Mascot Pink Rock Hand */}
               <div className="sm:col-span-5 h-[104px] sm:h-[210px] lg:h-[240px] flex items-center justify-center">
                 <PopMascot
-                  src="/assets/mascot-pink-v2.webp"
+                  src="/assets/mascot-pink-v2-fast-v1.webp"
                   alt="Pocco Locco Advertisers Mascot"
                   glow="rgba(255,20,147,0.4)"
                   shadow="rgba(255,20,147,0.25)"
@@ -419,7 +419,7 @@ export default function HowWeMakeItLoco() {
               {/* Right Column: Mascot Blue Peace Hand */}
               <div className="sm:col-span-5 h-[104px] sm:h-[210px] lg:h-[240px] flex items-center justify-center order-1 sm:order-2">
                 <PopMascot
-                  src="/assets/mascot-blue-v2.webp"
+                  src="/assets/mascot-blue-v2-fast-v1.webp"
                   alt="Pocco Locco Publishers Mascot"
                   glow="rgba(0,153,255,0.45)"
                   shadow="rgba(0,153,255,0.25)"

@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight, MapPin, Mail } from 'lucide-react';
 import { DoodleStar } from './Doodles';
 import { SocialRow } from './SocialIcons';
-import confetti from 'canvas-confetti';
+const confetti = options => import('canvas-confetti').then(({ default: fire }) => fire(options));
 
 const inputClass =
   'w-full bg-white border border-white rounded sm:rounded-md px-3.5 py-3 text-base font-medium text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#FF1493] shadow-sm';
@@ -157,7 +157,7 @@ export default function ContactAndCta() {
                     src="/assets/contact-girl-hd.webp"
                     alt="Pocco Locco Let's Talk Mascot"
                     className="w-full h-auto object-contain"
-                  />
+                  width="900" height="681" />
                   {/* "LET'S TALK!" speech bubble, drawn as vector so it stays crisp */}
                   <div className="absolute -top-[6%] -left-[10%] w-[40%] -rotate-6">
                     <svg viewBox="0 0 120 100" className="w-full h-auto overflow-visible" aria-hidden="true">
@@ -251,7 +251,7 @@ export default function ContactAndCta() {
                 transition={{ repeat: Infinity, duration: 2.6, ease: 'easeInOut' }}
                 whileHover={{ scale: 1.05 }}
                 className="block w-full max-w-[190px] sm:max-w-[440px] lg:w-[132%] lg:max-w-none h-auto object-contain origin-bottom"
-              />
+              width="960" height="480" />
             </div>
 
             {/* Right: hand-drawn "THE SKY IS JUST THE START" */}
@@ -286,7 +286,7 @@ export default function ContactAndCta() {
                 src="/assets/logo.webp"
                 alt="Pocco Locco Media"
                 className="footer-logo"
-              />
+              width="480" height="227" />
               <p className="footer-tagline">
                 Your success is our mission. Brands go crazy, results go further.
               </p>
@@ -294,7 +294,7 @@ export default function ContactAndCta() {
 
             {[
               { title: 'COMPANY', links: [['About Us', '/about'], ['Meet the Team', '/team'], ['Careers', '/jobs'], ['News & Resources', '#news']] },
-              { title: 'ADVERTISERS', links: [['Overview', '/advertisers'], ['Solutions', '/advertisers#how'], ['Case Studies', '/#cases'], ['Contact Us', '#contact']] },
+              { title: 'ADVERTISERS', links: [['Overview', '/advertisers'], ['Solutions', '/advertisers#how'], ['Case Studies', '/case-studies'], ['Contact Us', '#contact']] },
               { title: 'PUBLISHERS', links: [['Overview', '/publishers'], ['How It Works', '/publishers#how'], ['FAQ', '#faq'], ['Contact Us', '#contact']] },
               { title: 'LET’S TALK', links: [['Support', '#contact'], ['Events', '#contact'], ['Partnerships', '#contact'], ['Let’s Talk', '#contact']] },
             ].map((col) => (

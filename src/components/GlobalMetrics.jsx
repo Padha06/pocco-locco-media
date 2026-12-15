@@ -93,7 +93,7 @@ export default function GlobalMetrics() {
                     maskImage: 'linear-gradient(to bottom, transparent 0%, #000 24%)',
                   }}
                   className="absolute left-1/2 top-[53%] w-[120%] h-[78%] max-w-none object-fill -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none"
-                />
+                width="960" height="691" />
                 {!globeReady && <div className="globe-poster absolute inset-0 overflow-hidden" aria-hidden="true"><img loading="lazy" decoding="async" src="/assets/globe-poster.webp" alt="" width="512" height="512" className="w-full h-full object-contain" /></div>}
                 {loadGlobe && (
                   <Suspense fallback={null}>
@@ -121,7 +121,7 @@ export default function GlobalMetrics() {
                   src="/assets/global-opportunities-tag.webp"
                   alt="Global Opportunities"
                   className="w-full h-auto object-contain filter"
-                />
+                width="524" height="476" />
               </motion.div>
             </motion.div>
 

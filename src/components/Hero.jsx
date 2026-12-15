@@ -78,7 +78,7 @@ export default function Hero() {
           {/* LEFT COLUMN: Title artwork, copy, CTAs */}
           <div className="hero-copy w-full sm:w-[50%] lg:w-[46%] relative z-20">
             <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="relative max-w-[580px] w-full mb-2 sm:mb-5 -ml-1 sm:-ml-2"
@@ -88,7 +88,7 @@ export default function Hero() {
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-sm sm:text-base lg:text-[17px] text-gray-900 font-medium max-w-[470px] mb-4 sm:mb-7 leading-snug sm:leading-relaxed"
@@ -98,7 +98,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="relative z-30 hero-actions flex flex-wrap sm:flex-nowrap lg:flex-wrap items-center gap-2 sm:gap-4 w-full sm:w-[200%] lg:w-auto"
@@ -135,14 +135,15 @@ export default function Hero() {
 
         {/* Mascot in cart (transparent PNG with blue/pink/yellow splashes and soot ball) */}
         <motion.div style={{ y: mascotY }} className="absolute inset-0">
+          <picture className="block w-full h-full"><source media="(max-width: 639px)" srcSet="/assets/hero-banner-mobile-v1.webp" />
           <motion.img
             src="/assets/hero-banner-v4.webp" fetchPriority="high" decoding="async" width="1120" height="928"
             alt="Pocco Locco Brain Mascot in Shopping Cart with Paint Splatter and Soot Monster"
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
             className="w-full h-full object-contain"
-          />
+          /></picture>
         </motion.div>
 
         {/* Yellow crown doodle */}

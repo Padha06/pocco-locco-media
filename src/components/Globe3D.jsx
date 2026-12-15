@@ -129,7 +129,7 @@ export default function Globe3D({ className = '', onReady }) {
     };
   }, []);
   return <div className={className}>
-    {!ready && <img src="/assets/globe-poster.webp" alt="Blue and gold globe with red and purple pins" className="absolute inset-0 w-full h-full object-contain" />}
+    {!ready && <img src="/assets/globe-poster.webp" alt="Blue and gold globe with red and purple pins" className="absolute inset-0 w-full h-full object-contain" width="512" height="512" />}
     <div ref={hostRef} role="group" tabIndex={0} aria-label="Interactive 3D globe. Drag to rotate 360 degrees, or use the arrow keys."
       className={`absolute inset-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[#00C2FF] transition-opacity duration-300 ${ready ? 'opacity-100' : 'opacity-0'}`} />
   </div>;

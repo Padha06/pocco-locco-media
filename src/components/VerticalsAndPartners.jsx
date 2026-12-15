@@ -157,7 +157,7 @@ export default function VerticalsAndPartners() {
             </p>
           </div>
           <a
-            href="#contact"
+            href="/case-studies"
             className="group inline-flex items-center gap-1 sm:gap-1.5 text-sm sm:text-sm font-black text-black hover:text-[#FF1493] uppercase tracking-wide transition-colors whitespace-nowrap shrink-0"
           >
             <span>VIEW ALL CASE STUDIES</span>
@@ -219,7 +219,7 @@ export default function VerticalsAndPartners() {
                 </span>
 
                 <a
-                  href="#contact"
+                  href={'/case-studies#case-' + v.category.toLowerCase()}
                   className="mt-2 sm:mt-4 self-center inline-flex items-center gap-1 sm:gap-1.5 text-sm sm:text-sm font-black text-gray-900 uppercase group-hover:text-[#FF1493] transition-colors"
                 >
                   <span>VIEW CASE</span>
@@ -307,7 +307,7 @@ export default function VerticalsAndPartners() {
                 <path d="M68 26 L82 28 L80 14" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <img loading="lazy" decoding="async" src="/assets/crown-white.svg" alt="" className="w-8 h-8 sm:w-12 sm:h-12 object-contain rotate-6" />
+            <img loading="lazy" decoding="async" src="/assets/crown-white.svg" alt="" className="w-8 h-8 sm:w-12 sm:h-12 object-contain rotate-6" width="160" height="140" />
           </div>
 
           {/* Logos slide right-to-left forever. The list is rendered twice and the track moves by

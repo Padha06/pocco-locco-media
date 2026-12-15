@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { CraftScatter } from './CraftDecor';
-import confetti from 'canvas-confetti';
+const confetti = options => import('canvas-confetti').then(({ default: fire }) => fire(options));
 
 export default function AboutSection() {
   const containerRef = useRef(null);
@@ -71,7 +71,7 @@ export default function AboutSection() {
                 src="/assets/about-yellow-backdrop.svg"
                 alt="Yellow Splatter Backdrop"
                 className="w-full h-full object-contain"
-              />
+              width="540" height="500" />
             </div>
 
             {/* Client Doodle 1: Black 5-pointed doodle star on the left of yellow circle */}
@@ -121,7 +121,7 @@ export default function AboutSection() {
                 src="/assets/about-laptop-hd.webp"
                 alt="Pocco Locco Media Creator with Laptop"
                 className="w-full h-auto object-contain filter drop-shadow-[0_18px_36px_rgba(0,0,0,0.14)]"
-              />
+              width="850" height="723" />
             </motion.div>
 
           </div>
@@ -139,7 +139,7 @@ export default function AboutSection() {
                 src="/assets/more-than-marketing.webp"
                 alt="More Than Marketing"
                 className="w-full h-auto object-contain filter drop-shadow-sm"
-              />
+              width="496" height="503" />
             </motion.div>
 
             {/* Text Content */}
@@ -240,7 +240,7 @@ export default function AboutSection() {
                 src="/assets/crown-white.svg"
                 alt="White Crown Doodle"
                 className="w-7 h-7 sm:w-14 sm:h-14 lg:w-16 lg:h-16 object-contain drop-shadow-sm"
-              />
+              width="160" height="140" />
             </motion.div>
 
           </div>
