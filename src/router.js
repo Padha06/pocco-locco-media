@@ -40,15 +40,25 @@ export function useLocation() {
     };
   }, []);
 
-  // After every page change, jump to the #section if there is one, otherwise to the top
+  // Wait for lazy route content before scrolling to a fragment.
   useEffect(() => {
+    let frame = 0, timer = 0, observer;
     const id = location.hash.slice(1);
-    const timer = setTimeout(() => {
-      const el = id && document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-      else window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 60);
-    return () => clearTimeout(timer);
+    if (!id) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    const scrollWhenReady = () => {
+      const element = document.getElementById(id);
+      if (!element) return false;
+      observer?.disconnect();
+      clearTimeout(timer);
+      frame = requestAnimationFrame(() => element.scrollIntoView({ behavior: 'instant', block: 'start' }));
+      return true;
+    };
+    if (!scrollWhenReady()) {
+      observer = new MutationObserver(scrollWhenReady);
+      observer.observe(document.getElementById('root'), { childList: true, subtree: true });
+      timer = setTimeout(() => observer.disconnect(), 5000);
+    }
+    return () => { observer?.disconnect(); clearTimeout(timer); cancelAnimationFrame(frame); };
   }, [location.stamp]);
 
   return location;
